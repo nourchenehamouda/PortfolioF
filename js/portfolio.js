@@ -851,6 +851,7 @@
           payload.append('_template', 'table');
           payload.append('_captcha', 'false');
           payload.append('_replyto', senderEmail);
+          payload.append('_url', window.location.protocol === 'file:' ? 'https://nourchenehamouda.github.io/pages/contact.html' : window.location.href);
           payload.append('Full Name', senderName);
           payload.append('Email', senderEmail);
           payload.append('Phone', senderPhone);
@@ -906,9 +907,13 @@
       } catch (err) {
         formFeedback.classList.remove('is-hidden');
         formFeedback.classList.add('is-error');
-        formFeedback.textContent =
-          'Transmission error: ' +
-          (err && err.message ? err.message : 'Please check your internet connection and try again.');
+        const rawMsg = err && err.message ? err.message : 'Please check your internet connection and try again.';
+        if (window.location.protocol === 'file:' || rawMsg.toLowerCase().includes('web server')) {
+          formFeedback.textContent =
+            'FormSubmit only works over a web server (http:// or https://), not when opened as a local file:// page. Open this page via https://nourchenehamouda.github.io/pages/contact.html, VS Code Live Server, or "python -m http.server".';
+        } else {
+          formFeedback.textContent = 'Transmission error: ' + rawMsg;
+        }
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
