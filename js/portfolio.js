@@ -597,6 +597,17 @@
     let formSubmittedOnce = false;
     const submitBtn = contactForm.querySelector('button[type="submit"]');
     const defaultBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    const nextUrlInput = document.getElementById('form-next-url');
+
+    if (nextUrlInput && window.location.protocol !== 'file:') {
+      const cleanBase = window.location.href.split('?')[0].split('#')[0];
+      nextUrlInput.value = cleanBase + '?sent=1';
+    }
+
+    if (new URLSearchParams(window.location.search).get('sent') === '1') {
+      formFeedback.classList.remove('is-hidden', 'is-error');
+      formFeedback.textContent = 'Thank you! Your inquiry has been sent to Nourchene Hamouda.';
+    }
 
     const fieldConfigs = [
       {
@@ -846,22 +857,29 @@
             throw new Error('EmailJS delivery failed (' + emailJsResp.status + ').');
           }
         } else {
-          const payload = new FormData();
-          payload.append('_subject', 'Portfolio Inquiry: ' + subject + ' — ' + senderName);
-          payload.append('_template', 'table');
-          payload.append('_captcha', 'false');
-          payload.append('_replyto', senderEmail);
-          payload.append('_url', window.location.protocol === 'file:' ? 'https://nourchenehamouda.github.io/pages/contact.html' : window.location.href);
-          payload.append('Full Name', senderName);
-          payload.append('Email', senderEmail);
-          payload.append('Phone', senderPhone);
-          payload.append('Preferred Date', meetingDate);
-          payload.append('Preferred Time', meetingTime);
-          payload.append('Opportunity Type', subject);
-          payload.append('Organization Website', orgUrl);
-          payload.append('Preferred Reply Channel', replyChannel);
-          payload.append('Message', message);
-          payload.append('Submission Date', submittedAt);
+          if (window.location.protocol === 'file:') {
+            throw new Error(
+              'FormSubmit blocks requests from local file:// URLs. Please test on https://nourchenehamouda.github.io/PortfolioF/pages/contact.html or a local web server (e.g. VS Code Live Server or python -m http.server).'
+            );
+          }
+
+          const payloadObj = {
+            _subject: 'Portfolio Inquiry: ' + subject + ' — ' + senderName,
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: senderEmail,
+            _url: window.location.href,
+            'Full Name': senderName,
+            Email: senderEmail,
+            Phone: senderPhone,
+            'Preferred Date': meetingDate,
+            'Preferred Time': meetingTime,
+            'Opportunity Type': subject,
+            'Organization Website': orgUrl,
+            'Preferred Reply Channel': replyChannel,
+            Message: message,
+            'Submission Date': submittedAt
+          };
 
           const endpoint = contactForm.getAttribute('action') || '';
           const ajaxEndpoint = endpoint.includes('formsubmit.co/')
@@ -870,15 +888,25 @@
 
           const response = await fetch(ajaxEndpoint, {
             method: 'POST',
-            headers: { Accept: 'application/json' },
-            body: payload
+            referrerPolicy: 'no-referrer-when-downgrade',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify(payloadObj)
           });
           const data = await response.json().catch(function () {
             return {};
           });
 
           if (!response.ok || data.success === false || data.success === 'false') {
-            throw new Error(data.message || 'Unable to send message right now.');
+            const msg = String(data.message || '');
+            // Fallback to standard POST navigation if a privacy extension stripped Referer on fetch()
+            if (msg.toLowerCase().includes('web server')) {
+              contactForm.submit();
+              return;
+            }
+            throw new Error(msg || 'Unable to send message right now.');
           }
         }
 
@@ -908,12 +936,7 @@
         formFeedback.classList.remove('is-hidden');
         formFeedback.classList.add('is-error');
         const rawMsg = err && err.message ? err.message : 'Please check your internet connection and try again.';
-        if (window.location.protocol === 'file:' || rawMsg.toLowerCase().includes('web server')) {
-          formFeedback.textContent =
-            'FormSubmit only works over a web server (http:// or https://), not when opened as a local file:// page. Open this page via https://nourchenehamouda.github.io/pages/contact.html, VS Code Live Server, or "python -m http.server".';
-        } else {
-          formFeedback.textContent = 'Transmission error: ' + rawMsg;
-        }
+        formFeedback.textContent = rawMsg.startsWith('FormSubmit ') ? rawMsg : 'Transmission error: ' + rawMsg;
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
