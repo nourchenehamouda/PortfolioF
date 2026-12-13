@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#ffc9dd">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact &amp; Opportunities | Nourchene Hamouda</title>
+    <meta name="description" content="Contact Nourchene Hamouda for software engineering internships, PFE collaboration, or full-stack development opportunities.">
+    <meta name="author" content="Nourchene Hamouda">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+    <!-- Custom CSS3 Only (No Bootstrap on this page) -->
+    <link rel="stylesheet" href="../neo-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Caveat:wght@400;700&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Common Site Header & Navigation -->
+        <header class="navbar">
+            <nav class="nav-content" aria-label="Main navigation">
+                <a href="../index.html" class="nav-brand">NH</a>
+                <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                <div class="nav-right" id="nav-menu">
+                    <a href="../index.html" class="nav-link">Home</a>
+                    <a href="journey.html" class="nav-link">Journey</a>
+                    <a href="projects.html" class="nav-link">Projects</a>
+                    <a href="contact.html" class="nav-link active" aria-current="page">Contact</a>
+                    <a href="../terminal.html" class="nav-link">Terminal</a>
+                    <a href="contact.html" class="nav-cta">Get in Touch!</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle-nav" aria-label="Toggle theme">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <!-- Subpage Banner -->
+            <section class="subpage-hero">
+                <nav aria-label="Breadcrumb">
+                    <ol class="breadcrumb-list">
+                        <li><a href="../index.html">Home</a> /</li>
+                        <li aria-current="page">Contact</li>
+                    </ol>
+                </nav>
+                <h1 class="subpage-title">Get in Touch</h1>
+                <p class="subpage-lead">
+                    Open to software engineering internships, apprenticeships, and full-stack web or mobile collaborations. Fill out the form below to start a conversation.
+                </p>
+            </section>
+
+            <div class="container">
+                <section class="section" id="contact-form-section">
+                    <h2 class="section-title">CONTACT FORM</h2>
+                    <div class="two-col-layout">
+                        <!-- Complete HTML5 Validated Form (FormSubmit external endpoint) -->
+                        <article class="contact-form-card">
+                            <h3 class="aside-callout-title"><i class="fas fa-envelope" aria-hidden="true"></i> Send an Inquiry</h3>
+                            <form id="contact-form" action="https://formsubmit.co/nourchenehamouda@gmail.com" method="POST" novalidate>
+                                <input type="hidden" name="_subject" value="New Portfolio Inquiry — Nourchene Hamouda">
+                                <input type="hidden" name="_template" value="table">
+                                <input type="hidden" name="_captcha" value="false">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="fullName" class="form-label">Full Name <span class="required-mark">*</span></label>
+                                        <input
+                                            type="text"
+                                            id="fullName"
+                                            name="fullName"
+                                            class="form-control-neo"
+                                            placeholder="e.g. Amine Ben Salah"
+                                            required
+                                            minlength="2"
+                                            maxlength="60"
+                                            pattern="[A-Za-zÀ-ÿ\s'-]{2,60}"
+                                            autocomplete="name">
+                                        <span class="form-hint">Letters, spaces, apostrophes or hyphens (2–60 chars).</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email Address <span class="required-mark">*</span></label>
+                                        <input
+                                            type="email"
+                                            id="email"
+                                            name="email"
+                                            class="form-control-neo"
+                                            placeholder="name@company.com"
+                                            required
+                                            autocomplete="email">
+                                        <span class="form-hint">Valid professional or academic email required.</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="phone" class="form-label">Phone Number <span class="required-mark">*</span></label>
+                                        <input
+                                            type="tel"
+                                            id="phone"
+                                            name="phone"
+                                            class="form-control-neo"
+                                            placeholder="+216 20 123 456"
+                                            required
+                                            pattern="^\+?[0-9\s\-]{8,15}$"
+                                            autocomplete="tel">
+                                        <span class="form-hint">8 to 15 digits (optional + prefix).</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="preferredDate" class="form-label">Preferred Interview / Start Date <span class="required-mark">*</span></label>
+                                        <input
+                                            type="date"
+                                            id="preferredDate"
+                                            name="preferredDate"
+                                            class="form-control-neo"
+                                            min="2026-01-01"
+                                            required>
+                                        <span class="form-hint">Select a date starting from 2026.</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="subject" class="form-label">Opportunity Type <span class="required-mark">*</span></label>
+                                        <select id="subject" name="subject" class="form-control-neo" required>
+                                            <option value="">-- Choose an option --</option>
+                                            <option value="Internship / PFE">Internship / PFE Opportunity</option>
+                                            <option value="Full-Stack Position">Junior Full-Stack Developer Role</option>
+                                            <option value="Web or Mobile Project">Freelance Web / Mobile Collaboration</option>
+                                            <option value="Technical Exchange">Technical Exchange / Networking</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="organizationUrl" class="form-label">Company / Organization Website</label>
+                                        <input
+                                            type="url"
+                                            id="organizationUrl"
+                                            name="organizationUrl"
+                                            class="form-control-neo"
+                                            placeholder="https://example.com"
+                                            autocomplete="url">
+                                        <span class="form-hint">Optional valid URL (https://...).</span>
+                                    </div>
+
+                                    <div class="form-group form-group-full">
+                                        <fieldset class="form-fieldset">
+                                            <legend>Preferred Reply Channel <span class="required-mark">*</span></legend>
+                                            <div class="radio-group">
+                                                <label class="choice-label" for="channelEmail">
+                                                    <input type="radio" id="channelEmail" name="replyChannel" value="Email" required checked>
+                                                    Email
+                                                </label>
+                                                <label class="choice-label" for="channelPhone">
+                                                    <input type="radio" id="channelPhone" name="replyChannel" value="Phone">
+                                                    Phone Call
+                                                </label>
+                                                <label class="choice-label" for="channelLinkedin">
+                                                    <input type="radio" id="channelLinkedin" name="replyChannel" value="LinkedIn">
+                                                    LinkedIn Message
+                                                </label>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+
+                                    <div class="form-group form-group-full">
+                                        <label for="message" class="form-label">Project or Opportunity Details <span class="required-mark">*</span></label>
+                                        <textarea
+                                            id="message"
+                                            name="message"
+                                            class="form-control-neo"
+                                            rows="5"
+                                            minlength="15"
+                                            required
+                                            placeholder="Share details about your team, tech stack, timeline, or project goals..."></textarea>
+                                        <span class="form-hint">Minimum 15 characters.</span>
+                                    </div>
+
+                                    <div class="form-group form-group-full">
+                                        <label class="choice-label" for="consent">
+                                            <input type="checkbox" id="consent" name="consent" required>
+                                            I confirm that the information provided is accurate and consent to being contacted regarding this inquiry. <span class="required-mark">*</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="form-group form-group-full form-actions">
+                                        <button type="submit" class="btn-submit-neo">
+                                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Inquiry
+                                        </button>
+                                        <button type="reset" class="btn-reset-neo">Reset Form</button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div id="form-feedback" class="form-feedback is-hidden" role="status" aria-live="polite"></div>
+                        </article>
+
+                        <!-- Semantic Aside with Direct Channels -->
+                        <aside class="aside-callout" aria-label="Direct contact channels and availability">
+                            <h3 class="aside-callout-title"><i class="fas fa-map-pin" aria-hidden="true"></i> Availability &amp; Channels</h3>
+                            <p>Based in Tunisia — available for on-site, hybrid, or remote software engineering opportunities.</p>
+                            <ul class="neo-list">
+                                <li><strong>Education:</strong> TEK-UP University (ING-3) &amp; ISET Radès (DSI)</li>
+                                <li><strong>Languages:</strong> Arabic (Native), French (Fluent), English (Professional)</li>
+                                <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/nourchene-hamouda-33b89842a/" target="_blank" rel="noopener noreferrer">nourchene-hamouda</a></li>
+                                <li><strong>GitHub:</strong> <a href="https://github.com/nourchenehamouda" target="_blank" rel="noopener noreferrer">github.com/nourchenehamouda</a></li>
+                                <li><strong>Interactive CV:</strong> <a href="../terminal.html">Open Terminal Resume</a></li>
+                            </ul>
+                        </aside>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Common Site Footer -->
+        <footer class="footer">
+            <div class="footer-compact">
+                <div class="footer-main">
+                    <div class="footer-brand-compact">
+                        <strong>NOURCHENE HAMOUDA</strong>
+                        <span>Full-Stack Developer</span>
+                    </div>
+                    <div class="footer-nav-compact">
+                        <a href="../index.html">Home</a>
+                        <a href="journey.html">Journey</a>
+                        <a href="projects.html">Projects</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                    <div class="footer-social-compact">
+                        <a href="https://github.com/nourchenehamouda" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub profile">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/nourchene-hamouda-33b89842a/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn profile">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-bottom-compact">
+                    <span>© 2026 Nourchene Hamouda</span>
+                    <a href="../terminal.html" class="footer-terminal-link-compact">
+                        <i class="fas fa-terminal" aria-hidden="true"></i> Terminal
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/portfolio.js"></script>
+</body>
+</html>

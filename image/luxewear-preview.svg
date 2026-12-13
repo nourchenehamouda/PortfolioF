@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#fff5f8"/>
+  <rect x="24" y="24" width="752" height="372" rx="12" fill="#ffffff" stroke="#3b1d33" stroke-width="5"/>
+  <rect x="24" y="24" width="752" height="54" rx="8" fill="#ffdcc8" stroke="#3b1d33" stroke-width="5"/>
+  <text x="400" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#3b1d33">LUXE WEAR — E-Commerce &amp; AI Assistant</text>
+
+  <rect x="60" y="110" width="320" height="240" rx="8" fill="#ffc9dd" stroke="#3b1d33" stroke-width="4"/>
+  <text x="220" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#3b1d33">Next.js Storefront</text>
+  <rect x="90" y="180" width="120" height="130" rx="6" fill="#ffffff" stroke="#3b1d33" stroke-width="3"/>
+  <text x="150" y="250" text-anchor="middle" font-family="monospace" font-size="14" fill="#3b1d33">Catalog</text>
+  <rect x="230" y="180" width="120" height="130" rx="6" fill="#d8b9ff" stroke="#3b1d33" stroke-width="3"/>
+  <text x="290" y="250" text-anchor="middle" font-family="monospace" font-size="14" fill="#3b1d33">Checkout</text>
+
+  <rect x="420" y="110" width="320" height="240" rx="8" fill="#d8b9ff" stroke="#3b1d33" stroke-width="4"/>
+  <text x="580" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#3b1d33">24/7 AI Chatbot</text>
+  <rect x="450" y="182" width="260" height="50" rx="8" fill="#ffffff" stroke="#3b1d33" stroke-width="3"/>
+  <text x="580" y="212" text-anchor="middle" font-family="monospace" font-size="13" fill="#3b1d33">"Recommend size &amp; style?"</text>
+  <rect x="450" y="248" width="260" height="62" rx="8" fill="#ffdcc8" stroke="#3b1d33" stroke-width="3"/>
+  <text x="580" y="284" text-anchor="middle" font-family="monospace" font-size="13" fill="#3b1d33">Spring Boot + AI Engine</text>
+</svg>

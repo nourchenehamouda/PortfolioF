@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#fff5f8"/>
+  <rect x="24" y="24" width="752" height="372" rx="12" fill="#ffffff" stroke="#3b1d33" stroke-width="5"/>
+  <rect x="24" y="24" width="752" height="54" rx="8" fill="#ffc9dd" stroke="#3b1d33" stroke-width="5"/>
+  <circle cx="58" cy="51" r="10" fill="#ff6fa5" stroke="#3b1d33" stroke-width="3"/>
+  <circle cx="88" cy="51" r="10" fill="#ffdcc8" stroke="#3b1d33" stroke-width="3"/>
+  <circle cx="118" cy="51" r="10" fill="#d8b9ff" stroke="#3b1d33" stroke-width="3"/>
+  <text x="400" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#3b1d33">TelcoTrack — Multi-Platform Enterprise Suite</text>
+
+  <rect x="54" y="106" width="215" height="250" rx="8" fill="#d8b9ff" stroke="#3b1d33" stroke-width="4"/>
+  <text x="161" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#3b1d33">React Dashboard</text>
+  <rect x="74" y="162" width="175" height="42" rx="6" fill="#ffffff" stroke="#3b1d33" stroke-width="3"/>
+  <text x="161" y="188" text-anchor="middle" font-family="monospace" font-size="14" fill="#3b1d33">GPS &amp; Fleet Live</text>
+  <rect x="74" y="218" width="175" height="42" rx="6" fill="#ffffff" stroke="#3b1d33" stroke-width="3"/>
+  <text x="161" y="244" text-anchor="middle" font-family="monospace" font-size="14" fill="#3b1d33">Kanban &amp; Reports</text>
+  <rect x="74" y="274" width="175" height="42" rx="6" fill="#ffdcc8" stroke="#3b1d33" stroke-width="3"/>
+  <text x="161" y="300" text-anchor="middle" font-family="monospace" font-size="14" fill="#3b1d33">AI Expense Scan</text>
+
+  <rect x="294" y="106" width="215" height="250" rx="8" fill="#ffdcc8" stroke="#3b1d33" stroke-width="4"/>
+  <text x="401" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#3b1d33">Spring Boot API</text>
+  <rect x="314" y="162" width="175" height="42" rx="6" fill="#ffffff" stroke="#3b1d33" stroke-width="3"/>
+  <text x="401" y="188" text-anchor="middle" font-family="monospace" font-size="14" fill="#3b1d33">JWT Security</text>
+  <rect x="314" y="218" width="175" height="42" rx="6" fill="#ffffff" stroke="#3b1d33" stroke-width="3"/>
+  <text x="401" y="244" text-anchor="middle" font-family="monospace" font-size="14" fill="#3b1d33">WebSocket / STOMP</text>
+  <rect x="314" y="274" width="175" height="42" rx="6" fill="#ffc9dd" stroke="#3b1d33" stroke-width="3"/>
+  <text x="401" y="300" text-anchor="middle" font-family="monospace" font-size="14" fill="#3b1d33">MongoDB Atlas</text>
+
+  <rect x="534" y="106" width="212" height="250" rx="8" fill="#ffc9dd" stroke="#3b1d33" stroke-width="4"/>
+  <text x="640" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#3b1d33">Flutter Mobile</text>
+  <rect x="574" y="164" width="132" height="168" rx="16" fill="#ffffff" stroke="#3b1d33" stroke-width="4"/>
+  <rect x="592" y="186" width="96" height="32" rx="6" fill="#d8b9ff" stroke="#3b1d33" stroke-width="2"/>
+  <text x="640" y="207" text-anchor="middle" font-family="monospace" font-size="12" fill="#3b1d33">FCM Alerts</text>
+  <rect x="592" y="228" width="96" height="32" rx="6" fill="#ffdcc8" stroke="#3b1d33" stroke-width="2"/>
+  <text x="640" y="249" text-anchor="middle" font-family="monospace" font-size="12" fill="#3b1d33">Live Chat</text>
+  <rect x="592" y="270" width="96" height="32" rx="6" fill="#ffc9dd" stroke="#3b1d33" stroke-width="2"/>
+  <text x="640" y="291" text-anchor="middle" font-family="monospace" font-size="12" fill="#3b1d33">iText 7 PDF</text>
+</svg>

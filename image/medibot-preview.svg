@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#fff5f8"/>
+  <rect x="24" y="24" width="752" height="372" rx="12" fill="#ffffff" stroke="#3b1d33" stroke-width="5"/>
+  <rect x="24" y="24" width="752" height="54" rx="8" fill="#ff6fa5" stroke="#3b1d33" stroke-width="5"/>
+  <text x="400" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#ffffff">MediBot — Bilingual Medical Triage AI</text>
+
+  <rect x="60" y="110" width="200" height="240" rx="8" fill="#ffdcc8" stroke="#3b1d33" stroke-width="4"/>
+  <text x="160" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#3b1d33">FastAPI</text>
+  <rect x="85" y="185" width="150" height="55" rx="6" fill="#ffffff" stroke="#3b1d33" stroke-width="3"/>
+  <text x="160" y="218" text-anchor="middle" font-family="monospace" font-size="13" fill="#3b1d33">REST Endpoints</text>
+  <rect x="85" y="260" width="150" height="55" rx="6" fill="#ffc9dd" stroke="#3b1d33" stroke-width="3"/>
+  <text x="160" y="293" text-anchor="middle" font-family="monospace" font-size="13" fill="#3b1d33">MongoDB Logs</text>
+
+  <rect x="295" y="110" width="445" height="240" rx="8" fill="#d8b9ff" stroke="#3b1d33" stroke-width="4"/>
+  <text x="517" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#3b1d33">ML Classification Pipeline (Scikit-learn)</text>
+  <rect x="325" y="185" width="120" height="125" rx="8" fill="#ffffff" stroke="#3b1d33" stroke-width="3"/>
+  <text x="385" y="252" text-anchor="middle" font-family="monospace" font-weight="700" font-size="16" fill="#3b1d33">SVM</text>
+  <rect x="460" y="185" width="120" height="125" rx="8" fill="#ffc9dd" stroke="#3b1d33" stroke-width="3"/>
+  <text x="520" y="252" text-anchor="middle" font-family="monospace" font-weight="700" font-size="16" fill="#3b1d33">KNN</text>
+  <rect x="595" y="185" width="120" height="125" rx="8" fill="#ffdcc8" stroke="#3b1d33" stroke-width="3"/>
+  <text x="655" y="252" text-anchor="middle" font-family="monospace" font-weight="700" font-size="16" fill="#3b1d33">MLP</text>
+</svg>
