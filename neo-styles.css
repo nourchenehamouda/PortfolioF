@@ -4261,3 +4261,343 @@ body[data-theme="dark"].bs-projects-page .card-text {
     padding: 0.95rem;
   }
 }
+
+
+/* ==========================================================================
+   Custom Neo-Brutalist Interactive Date Picker (pages/contact.html)
+   ========================================================================== */
+.neo-datepicker {
+  position: relative;
+  width: 100%;
+}
+
+.neo-datepicker.is-enhanced .neo-date-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.neo-date-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.neo-date-trigger .neo-date-placeholder {
+  opacity: 0.65;
+}
+
+.neo-date-trigger.is-invalid-date {
+  border-color: #d90429;
+}
+
+.neo-date-trigger.is-valid-date {
+  border-color: #2b9348;
+}
+
+@keyframes calendarPop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.neo-calendar-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  min-width: 285px;
+  max-width: 340px;
+  background: var(--white);
+  border: var(--border-width) solid var(--border);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--border);
+  padding: 0.9rem;
+  z-index: 1200;
+  animation: calendarPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.neo-calendar-popover.is-hidden {
+  display: none;
+}
+
+.neo-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.neo-cal-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.neo-cal-nav {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--yellow);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--border);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.neo-cal-nav:hover:not(:disabled) {
+  background: var(--cyan);
+  transform: translate(1px, 1px);
+}
+
+.neo-cal-nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.neo-cal-weekdays,
+.neo-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.neo-cal-weekdays {
+  margin-bottom: 0.4rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text);
+  opacity: 0.75;
+}
+
+.neo-cal-day {
+  height: 36px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.neo-cal-day:hover:not(:disabled) {
+  background: var(--yellow);
+  border-color: var(--border);
+  transform: translateY(-2px);
+}
+
+.neo-cal-day.is-today {
+  border-color: var(--border);
+  background: var(--accent);
+}
+
+.neo-cal-day.is-selected {
+  background: var(--cyan);
+  border-color: var(--border);
+  box-shadow: 2px 2px 0 var(--border);
+  font-weight: 700;
+}
+
+.neo-cal-day.is-disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.neo-cal-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--border);
+}
+
+.neo-cal-action {
+  padding: 0.35rem 0.85rem;
+  background: var(--cyan);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--border);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.neo-cal-action:hover {
+  background: var(--yellow);
+  transform: translate(1px, 1px);
+}
+
+.neo-cal-clear {
+  background: var(--bg);
+}
+
+@media (max-width: 768px) {
+  .neo-calendar-popover {
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   New Subtle Animations ONLY for Previously Static Elements
+   (Existing animations in index.html / neo-styles.css left untouched)
+   ========================================================================== */
+@keyframes heroSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes feedbackPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Staggered entrance on static Hero text & social links (greeting & photo kept untouched) */
+.hero-name {
+  animation: heroSlideUp 0.55s ease-out both;
+}
+
+.hero-description {
+  animation: heroSlideUp 0.55s ease-out 0.12s both;
+}
+
+.hero-social {
+  animation: heroSlideUp 0.55s ease-out 0.22s both;
+}
+
+/* Staggered entrance on Subpage Banner elements */
+.breadcrumb-list {
+  animation: heroSlideUp 0.45s ease-out both;
+}
+
+.subpage-title {
+  animation: heroSlideUp 0.5s ease-out 0.08s both;
+}
+
+.subpage-lead {
+  animation: heroSlideUp 0.5s ease-out 0.16s both;
+}
+
+/* Hover lift & reveal for previously static Education, Aside, Media, Form & Table cards */
+.education-card,
+.aside-callout,
+.media-card,
+.contact-form-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.education-card:hover,
+.aside-callout:hover,
+.media-card:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+.education-card.fade-in,
+.aside-callout.fade-in,
+.media-card.fade-in,
+.contact-form-card.fade-in,
+.table-responsive-neo.fade-in {
+  animation: heroSlideUp 0.55s ease-out forwards;
+}
+
+/* Staggered project items on Home page */
+#projects.fade-in .creator-item:nth-child(1) {
+  animation: heroSlideUp 0.5s ease-out 0.05s both;
+}
+
+#projects.fade-in .creator-item:nth-child(2) {
+  animation: heroSlideUp 0.5s ease-out 0.18s both;
+}
+
+/* Smooth table row hover highlight */
+.neo-table tbody tr {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.neo-table tbody tr:hover {
+  background: rgba(216, 185, 255, 0.28);
+}
+
+/* Bootstrap Projects page card image & badge subtle hover */
+.bs-projects-page .bs-project-card .card-img-top {
+  transition: transform 0.35s ease;
+}
+
+.bs-projects-page .bs-project-card:hover .card-img-top {
+  transform: scale(1.02);
+}
+
+.bs-projects-page .bs-badge-neo {
+  transition: transform 0.2s ease;
+}
+
+.bs-projects-page .bs-badge-neo:hover {
+  transform: translateY(-2px);
+}
+
+/* Animated feedback banner */
+.form-feedback:not(.is-hidden) {
+  animation: feedbackPop 0.3s ease-out forwards;
+}
+
+/* Accessibility: honor user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .hero-name,
+  .hero-description,
+  .hero-social,
+  .breadcrumb-list,
+  .subpage-title,
+  .subpage-lead,
+  .education-card.fade-in,
+  .aside-callout.fade-in,
+  .media-card.fade-in,
+  .contact-form-card.fade-in,
+  .table-responsive-neo.fade-in,
+  .neo-calendar-popover,
+  .form-feedback:not(.is-hidden) {
+    animation: none !important;
+  }
+}

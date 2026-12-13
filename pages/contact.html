@@ -61,7 +61,7 @@
                             <h3 class="aside-callout-title"><i class="fas fa-envelope" aria-hidden="true"></i> Send an Inquiry</h3>
                             <form id="contact-form" action="https://formsubmit.co/nourchenehamouda@gmail.com" method="POST" novalidate>
                                 <input type="hidden" name="_subject" value="New Portfolio Inquiry — Nourchene Hamouda">
-                                <input type="hidden" name="_template" value="table">
+                                <input type="hidden" name="_template" value="box">
                                 <input type="hidden" name="_captcha" value="false">
                                 <div class="form-grid">
                                     <div class="form-group">
@@ -109,14 +109,27 @@
 
                                     <div class="form-group">
                                         <label for="preferredDate" class="form-label">Preferred Interview / Start Date <span class="required-mark">*</span></label>
-                                        <input
-                                            type="date"
-                                            id="preferredDate"
-                                            name="preferredDate"
-                                            class="form-control-neo"
-                                            min="2026-01-01"
-                                            required>
-                                        <span class="form-hint">Select a date starting from 2026.</span>
+                                        <div class="neo-datepicker" id="neo-datepicker">
+                                            <input
+                                                type="date"
+                                                id="preferredDate"
+                                                name="preferredDate"
+                                                class="form-control-neo neo-date-native"
+                                                min="2026-01-01"
+                                                required>
+                                            <button
+                                                type="button"
+                                                id="preferredDateTrigger"
+                                                class="form-control-neo neo-date-trigger"
+                                                aria-haspopup="dialog"
+                                                aria-expanded="false"
+                                                aria-controls="neo-calendar-popover">
+                                                <span id="preferredDateDisplay" class="neo-date-placeholder">Choose a date...</span>
+                                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                            </button>
+                                            <div id="neo-calendar-popover" class="neo-calendar-popover is-hidden" role="dialog" aria-label="Interactive date picker"></div>
+                                        </div>
+                                        <span class="form-hint">Pick today or a future date.</span>
                                     </div>
 
                                     <div class="form-group">

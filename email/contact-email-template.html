@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Portfolio Inquiry — Nourchene Hamouda</title>
+</head>
+<body style="margin:0; padding:0; background-color:#fff5f8; font-family:'Space Grotesk', Arial, Helvetica, sans-serif; color:#3b1d33;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#fff5f8; padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <!-- Main Card Container -->
+        <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px; width:100%; background-color:#ffffff; border:3px solid #3b1d33; border-radius:14px; box-shadow:6px 6px 0 #3b1d33; overflow:hidden;">
+          <!-- Header Banner -->
+          <tr>
+            <td style="background:linear-gradient(135deg, #ffc9dd 0%, #d8b9ff 60%, #ffdcc8 100%); padding:26px 28px; border-bottom:3px solid #3b1d33;">
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td style="vertical-align:middle; width:56px;">
+                    <div style="width:48px; height:48px; line-height:48px; text-align:center; background-color:#d8b9ff; border:3px solid #3b1d33; border-radius:8px; font-weight:700; font-size:20px; color:#3b1d33;">
+                      NH
+                    </div>
+                  </td>
+                  <td style="vertical-align:middle; padding-left:14px;">
+                    <p style="margin:0; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#3b1d33;">
+                      Portfolio Contact Notification
+                    </p>
+                    <h1 style="margin:4px 0 0; font-size:22px; line-height:1.25; color:#3b1d33;">
+                      New Inquiry: {{subject}}
+                    </h1>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Intro -->
+          <tr>
+            <td style="padding:24px 28px 10px;">
+              <p style="margin:0; font-size:15px; line-height:1.6; color:#3b1d33;">
+                Hi Nourchene, you received a new message from your portfolio contact form. Here are the submitted details:
+              </p>
+            </td>
+          </tr>
+
+          <!-- Sender Info Card -->
+          <tr>
+            <td style="padding:10px 28px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#fff5f8; border:2px solid #3b1d33; border-radius:10px;">
+                <tr>
+                  <td style="background-color:#ffc9dd; padding:10px 16px; border-bottom:2px solid #3b1d33; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.6px; color:#3b1d33;">
+                    Visitor Information
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 16px; font-size:14px; line-height:1.7; color:#3b1d33;">
+                    <strong>Full Name:</strong> {{fullName}}<br>
+                    <strong>Email:</strong> <a href="mailto:{{email}}" style="color:#3b1d33; text-decoration:underline;">{{email}}</a><br>
+                    <strong>Phone:</strong> {{phone}}<br>
+                    <strong>Organization URL:</strong> {{organizationUrl}}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Opportunity & Schedule Card -->
+          <tr>
+            <td style="padding:10px 28px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#fff5f8; border:2px solid #3b1d33; border-radius:10px;">
+                <tr>
+                  <td style="background-color:#d8b9ff; padding:10px 16px; border-bottom:2px solid #3b1d33; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.6px; color:#3b1d33;">
+                    Opportunity &amp; Preferences
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 16px; font-size:14px; line-height:1.7; color:#3b1d33;">
+                    <strong>Opportunity Type:</strong> {{subject}}<br>
+                    <strong>Preferred Date:</strong> {{preferredDate}}<br>
+                    <strong>Preferred Reply Channel:</strong> {{replyChannel}}<br>
+                    <strong>Submitted At:</strong> {{submittedAt}}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Message Card -->
+          <tr>
+            <td style="padding:10px 28px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#ffdcc8; border:2px solid #3b1d33; border-radius:10px;">
+                <tr>
+                  <td style="background-color:#ffffff; padding:10px 16px; border-bottom:2px solid #3b1d33; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.6px; color:#3b1d33;">
+                    Message
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:16px; font-size:15px; line-height:1.65; color:#3b1d33; white-space:pre-line;">
+                    {{message}}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Action Button -->
+          <tr>
+            <td align="center" style="padding:20px 28px 26px;">
+              <a href="mailto:{{email}}?subject=Re:%20{{subject}}" style="display:inline-block; padding:12px 24px; background-color:#ff6fa5; color:#ffffff; font-weight:700; font-size:15px; text-decoration:none; border:3px solid #3b1d33; border-radius:8px;">
+                Reply to {{fullName}}
+              </a>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#fff5f8; padding:14px 28px; border-top:2px solid #3b1d33; text-align:center; font-size:12px; color:#3b1d33;">
+              Sent from <strong>Nourchene Hamouda</strong> Portfolio · Full-Stack Developer
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
