@@ -5,27 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New Portfolio Inquiry — Nourchene Hamouda</title>
 </head>
-<body style="margin:0; padding:0; background-color:#fff5f8; font-family:'Space Grotesk', Arial, Helvetica, sans-serif; color:#3b1d33;">
-  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#fff5f8; padding:28px 14px;">
+<body style="margin:0; padding:0; background-color:#ffeef5; font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#3b1d33;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#ffeef5; background-image:linear-gradient(180deg, #ffeef5 0%, #fff5f8 100%); padding:32px 12px;">
     <tr>
       <td align="center">
-        <!-- Main Card Container -->
-        <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px; width:100%; background-color:#ffffff; border:3px solid #3b1d33; border-radius:14px; box-shadow:6px 6px 0 #3b1d33; overflow:hidden;">
-          <!-- Header Banner -->
+        <!-- Main Email Container -->
+        <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="max-width:640px; width:100%; background-color:#ffffff; border:3px solid #3b1d33; border-radius:16px; box-shadow:0 10px 28px rgba(59, 29, 51, 0.14); overflow:hidden;">
+
+          <!-- Premium Pink Header -->
           <tr>
-            <td style="background:linear-gradient(135deg, #ffc9dd 0%, #d8b9ff 60%, #ffdcc8 100%); padding:26px 28px; border-bottom:3px solid #3b1d33;">
+            <td style="background-color:#ff85b3; background-image:linear-gradient(135deg, #ffc9dd 0%, #ff8fb8 50%, #d8b9ff 100%); padding:28px 28px 24px; border-bottom:3px solid #3b1d33;">
               <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
                 <tr>
-                  <td style="vertical-align:middle; width:56px;">
-                    <div style="width:48px; height:48px; line-height:48px; text-align:center; background-color:#d8b9ff; border:3px solid #3b1d33; border-radius:8px; font-weight:700; font-size:20px; color:#3b1d33;">
+                  <td style="width:58px; vertical-align:middle;">
+                    <div style="width:50px; height:50px; line-height:50px; text-align:center; background-color:#ffffff; border:3px solid #3b1d33; border-radius:12px; font-weight:800; font-size:20px; color:#3b1d33; letter-spacing:0.5px;">
                       NH
                     </div>
                   </td>
-                  <td style="vertical-align:middle; padding-left:14px;">
-                    <p style="margin:0; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#3b1d33;">
-                      Portfolio Contact Notification
-                    </p>
-                    <h1 style="margin:4px 0 0; font-size:22px; line-height:1.25; color:#3b1d33;">
+                  <td style="vertical-align:middle; padding-left:16px;">
+                    <div style="display:inline-block; padding:4px 10px; background-color:#ffffff; border:2px solid #3b1d33; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#3b1d33; margin-bottom:6px;">
+                      Portfolio Notification
+                    </div>
+                    <h1 style="margin:0; font-size:22px; line-height:1.3; font-weight:800; color:#3b1d33;">
                       New Inquiry: {{subject}}
                     </h1>
                   </td>
@@ -34,90 +35,135 @@
             </td>
           </tr>
 
-          <!-- Intro -->
+          <!-- Greeting & Summary -->
           <tr>
-            <td style="padding:24px 28px 10px;">
+            <td style="padding:24px 28px 12px;">
               <p style="margin:0; font-size:15px; line-height:1.6; color:#3b1d33;">
-                Hi Nourchene, you received a new message from your portfolio contact form. Here are the submitted details:
+                Hello <strong>Nourchene</strong>, you have received a new contact request from <strong>{{fullName}}</strong> via your portfolio. All submitted details are organized in the table below.
               </p>
             </td>
           </tr>
 
-          <!-- Sender Info Card -->
+          <!-- Complete Structured Pink Table -->
           <tr>
-            <td style="padding:10px 28px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#fff5f8; border:2px solid #3b1d33; border-radius:10px;">
-                <tr>
-                  <td style="background-color:#ffc9dd; padding:10px 16px; border-bottom:2px solid #3b1d33; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.6px; color:#3b1d33;">
-                    Visitor Information
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:14px 16px; font-size:14px; line-height:1.7; color:#3b1d33;">
-                    <strong>Full Name:</strong> {{fullName}}<br>
-                    <strong>Email:</strong> <a href="mailto:{{email}}" style="color:#3b1d33; text-decoration:underline;">{{email}}</a><br>
-                    <strong>Phone:</strong> {{phone}}<br>
-                    <strong>Organization URL:</strong> {{organizationUrl}}
-                  </td>
-                </tr>
+            <td style="padding:10px 28px 20px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="width:100%; border-collapse:separate; border-spacing:0; border:2px solid #3b1d33; border-radius:12px; overflow:hidden;">
+                <thead>
+                  <tr>
+                    <th colspan="2" align="left" style="background-color:#ff6fa5; color:#ffffff; padding:13px 16px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; border-bottom:2px solid #3b1d33;">
+                      Submitted Contact Details
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td width="38%" style="background-color:#fff5f8; padding:12px 16px; font-size:13px; font-weight:700; color:#6b2d5c; border-bottom:1px solid #f2c6d7; border-right:1px solid #f2c6d7; vertical-align:top;">
+                      Full Name
+                    </td>
+                    <td style="background-color:#fff5f8; padding:12px 16px; font-size:14px; font-weight:600; color:#3b1d33; border-bottom:1px solid #f2c6d7; vertical-align:top;">
+                      {{fullName}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="background-color:#ffffff; padding:12px 16px; font-size:13px; font-weight:700; color:#6b2d5c; border-bottom:1px solid #f2c6d7; border-right:1px solid #f2c6d7; vertical-align:top;">
+                      Email Address
+                    </td>
+                    <td style="background-color:#ffffff; padding:12px 16px; font-size:14px; color:#3b1d33; border-bottom:1px solid #f2c6d7; vertical-align:top;">
+                      <a href="mailto:{{email}}" style="color:#d63384; font-weight:600; text-decoration:underline;">{{email}}</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="background-color:#fff5f8; padding:12px 16px; font-size:13px; font-weight:700; color:#6b2d5c; border-bottom:1px solid #f2c6d7; border-right:1px solid #f2c6d7; vertical-align:top;">
+                      Phone Number
+                    </td>
+                    <td style="background-color:#fff5f8; padding:12px 16px; font-size:14px; color:#3b1d33; border-bottom:1px solid #f2c6d7; vertical-align:top;">
+                      {{phone}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="background-color:#ffffff; padding:12px 16px; font-size:13px; font-weight:700; color:#6b2d5c; border-bottom:1px solid #f2c6d7; border-right:1px solid #f2c6d7; vertical-align:top;">
+                      Preferred Date
+                    </td>
+                    <td style="background-color:#ffffff; padding:12px 16px; font-size:14px; font-weight:600; color:#3b1d33; border-bottom:1px solid #f2c6d7; vertical-align:top;">
+                      {{preferredDate}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="background-color:#fff5f8; padding:12px 16px; font-size:13px; font-weight:700; color:#6b2d5c; border-bottom:1px solid #f2c6d7; border-right:1px solid #f2c6d7; vertical-align:top;">
+                      Preferred Time
+                    </td>
+                    <td style="background-color:#fff5f8; padding:12px 16px; font-size:14px; font-weight:600; color:#3b1d33; border-bottom:1px solid #f2c6d7; vertical-align:top;">
+                      {{preferredTime}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="background-color:#ffffff; padding:12px 16px; font-size:13px; font-weight:700; color:#6b2d5c; border-bottom:1px solid #f2c6d7; border-right:1px solid #f2c6d7; vertical-align:top;">
+                      Opportunity Type
+                    </td>
+                    <td style="background-color:#ffffff; padding:12px 16px; font-size:14px; color:#3b1d33; border-bottom:1px solid #f2c6d7; vertical-align:top;">
+                      <span style="display:inline-block; padding:3px 10px; background-color:#ffc9dd; border:1px solid #3b1d33; border-radius:6px; font-weight:700; font-size:13px; color:#3b1d33;">
+                        {{subject}}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="background-color:#fff5f8; padding:12px 16px; font-size:13px; font-weight:700; color:#6b2d5c; border-bottom:1px solid #f2c6d7; border-right:1px solid #f2c6d7; vertical-align:top;">
+                      Organization Website
+                    </td>
+                    <td style="background-color:#fff5f8; padding:12px 16px; font-size:14px; color:#3b1d33; border-bottom:1px solid #f2c6d7; vertical-align:top; word-break:break-word;">
+                      {{organizationUrl}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="background-color:#ffffff; padding:12px 16px; font-size:13px; font-weight:700; color:#6b2d5c; border-bottom:1px solid #f2c6d7; border-right:1px solid #f2c6d7; vertical-align:top;">
+                      Preferred Reply Channel
+                    </td>
+                    <td style="background-color:#ffffff; padding:12px 16px; font-size:14px; color:#3b1d33; border-bottom:1px solid #f2c6d7; vertical-align:top;">
+                      {{replyChannel}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="background-color:#fff5f8; padding:14px 16px; font-size:13px; font-weight:700; color:#6b2d5c; border-bottom:1px solid #f2c6d7; border-right:1px solid #f2c6d7; vertical-align:top;">
+                      Message
+                    </td>
+                    <td style="background-color:#fff5f8; padding:14px 16px; font-size:14px; line-height:1.65; color:#3b1d33; border-bottom:1px solid #f2c6d7; vertical-align:top; white-space:pre-line;">
+                      {{message}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="background-color:#ffffff; padding:12px 16px; font-size:13px; font-weight:700; color:#6b2d5c; border-right:1px solid #f2c6d7; vertical-align:top;">
+                      Submission Date
+                    </td>
+                    <td style="background-color:#ffffff; padding:12px 16px; font-size:13px; color:#5a3752; vertical-align:top;">
+                      {{submittedAt}}
+                    </td>
+                  </tr>
+                </tbody>
               </table>
             </td>
           </tr>
 
-          <!-- Opportunity & Schedule Card -->
+          <!-- Quick Reply Button -->
           <tr>
-            <td style="padding:10px 28px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#fff5f8; border:2px solid #3b1d33; border-radius:10px;">
-                <tr>
-                  <td style="background-color:#d8b9ff; padding:10px 16px; border-bottom:2px solid #3b1d33; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.6px; color:#3b1d33;">
-                    Opportunity &amp; Preferences
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:14px 16px; font-size:14px; line-height:1.7; color:#3b1d33;">
-                    <strong>Opportunity Type:</strong> {{subject}}<br>
-                    <strong>Preferred Date:</strong> {{preferredDate}}<br>
-                    <strong>Preferred Reply Channel:</strong> {{replyChannel}}<br>
-                    <strong>Submitted At:</strong> {{submittedAt}}
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Message Card -->
-          <tr>
-            <td style="padding:10px 28px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#ffdcc8; border:2px solid #3b1d33; border-radius:10px;">
-                <tr>
-                  <td style="background-color:#ffffff; padding:10px 16px; border-bottom:2px solid #3b1d33; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.6px; color:#3b1d33;">
-                    Message
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:16px; font-size:15px; line-height:1.65; color:#3b1d33; white-space:pre-line;">
-                    {{message}}
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Action Button -->
-          <tr>
-            <td align="center" style="padding:20px 28px 26px;">
-              <a href="mailto:{{email}}?subject=Re:%20{{subject}}" style="display:inline-block; padding:12px 24px; background-color:#ff6fa5; color:#ffffff; font-weight:700; font-size:15px; text-decoration:none; border:3px solid #3b1d33; border-radius:8px;">
+            <td align="center" style="padding:4px 28px 28px;">
+              <a href="mailto:{{email}}?subject=Re:%20{{subject}}" style="display:inline-block; padding:13px 28px; background-color:#ff6fa5; color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; border:3px solid #3b1d33; border-radius:10px;">
                 Reply to {{fullName}}
               </a>
             </td>
           </tr>
 
-          <!-- Footer -->
+          <!-- Portfolio Identity Footer -->
           <tr>
-            <td style="background-color:#fff5f8; padding:14px 28px; border-top:2px solid #3b1d33; text-align:center; font-size:12px; color:#3b1d33;">
-              Sent from <strong>Nourchene Hamouda</strong> Portfolio · Full-Stack Developer
+            <td style="background-color:#ffc9dd; padding:18px 28px; border-top:3px solid #3b1d33; text-align:center;">
+              <p style="margin:0 0 4px; font-size:14px; font-weight:800; color:#3b1d33; letter-spacing:0.4px;">
+                NOURCHENE HAMOUDA
+              </p>
+              <p style="margin:0; font-size:12px; color:#3b1d33;">
+                Full-Stack Developer · Engineering Student @ TEK-UP University · Tunisia
+              </p>
             </td>
           </tr>
+
         </table>
       </td>
     </tr>

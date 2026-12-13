@@ -1,12 +1,13 @@
 /**
- * Shared Portfolio Script (Navigation, Theme Toggle, Scroll Reveal, Custom Date Picker & Contact Form)
+ * Shared Portfolio Script (Navigation, Theme Toggle, Scroll Reveal, Custom Date & Time Pickers,
+ * Interactive Field Validation, and Real Email Transmission)
  * Used across all portfolio pages while keeping terminal.html / script.js untouched.
  */
 (function () {
   'use strict';
 
   // Optional EmailJS configuration for custom HTML email template (email/contact-email-template.html)
-  // Fill these 3 values from https://dashboard.emailjs.com to send via your Gmail + custom HTML template.
+  // Fill these 3 values from https://dashboard.emailjs.com to send via your Gmail + custom Pink HTML table template.
   // When left empty, the form automatically sends via FormSubmit to nourchenehamouda@gmail.com.
   const EMAILJS_CONFIG = {
     serviceId: '',
@@ -102,7 +103,30 @@
     });
   }
 
-  // 5. Custom Neo-Brutalist Interactive Date Picker (pages/contact.html)
+  // Local Current Date Helper (YYYY-MM-DD)
+  function getLocalToday() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+
+  function formatIsoDate(d) {
+    const pad = function (n) {
+      return String(n).padStart(2, '0');
+    };
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function parseIsoDate(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return null;
+    const parts = iso.split('-').map(Number);
+    const d = new Date(parts[0], parts[1] - 1, parts[2]);
+    if (d.getFullYear() !== parts[0] || d.getMonth() !== parts[1] - 1 || d.getDate() !== parts[2]) {
+      return null;
+    }
+    return d;
+  }
+
+  // 5. Custom Neo-Brutalist Interactive Date Picker + Strict Local Date Validation
   const dateWrapper = document.getElementById('neo-datepicker');
   const nativeDateInput = document.getElementById('preferredDate');
   const dateTrigger = document.getElementById('preferredDateTrigger');
@@ -110,20 +134,13 @@
   const calendarPopover = document.getElementById('neo-calendar-popover');
 
   let resetDatePickerUI = function () {};
-  let syncDateValidityUI = function () {};
+  let syncDateInputState = function () {};
 
   if (dateWrapper && nativeDateInput && dateTrigger && dateDisplay && calendarPopover) {
     dateWrapper.classList.add('is-enhanced');
 
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const pad = function (n) {
-      return String(n).padStart(2, '0');
-    };
-    const toIso = function (d) {
-      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-    };
-    const todayIso = toIso(today);
+    const today = getLocalToday();
+    const todayIso = formatIsoDate(today);
     nativeDateInput.setAttribute('min', todayIso);
 
     const monthNames = [
@@ -136,10 +153,8 @@
     let viewMonth = today.getMonth();
 
     function formatDisplayDate(iso) {
-      if (!iso) return '';
-      const parts = iso.split('-').map(Number);
-      if (parts.length !== 3) return iso;
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const d = parseIsoDate(iso);
+      if (!d) return '';
       return d.toLocaleDateString('en-US', {
         weekday: 'short',
         year: 'numeric',
@@ -148,37 +163,52 @@
       });
     }
 
-    syncDateValidityUI = function () {
+    function validateStrictDate() {
+      const val = (nativeDateInput.value || '').trim();
+      if (!val) {
+        nativeDateInput.setCustomValidity('');
+        return;
+      }
+      const parsed = parseIsoDate(val);
+      const currentToday = getLocalToday();
+      if (!parsed) {
+        nativeDateInput.setCustomValidity('Please enter a valid date.');
+      } else if (parsed < currentToday) {
+        nativeDateInput.setCustomValidity('Past dates are not allowed. Please select today or a future date.');
+      } else {
+        nativeDateInput.setCustomValidity('');
+      }
+    }
+
+    syncDateInputState = function () {
+      validateStrictDate();
       if (!nativeDateInput.value) {
         dateDisplay.textContent = 'Choose a date...';
         dateDisplay.classList.add('neo-date-placeholder');
       } else {
-        dateDisplay.textContent = formatDisplayDate(nativeDateInput.value);
+        dateDisplay.textContent = formatDisplayDate(nativeDateInput.value) || nativeDateInput.value;
         dateDisplay.classList.remove('neo-date-placeholder');
-      }
-      const formEl = nativeDateInput.form;
-      if (formEl && formEl.classList.contains('was-validated')) {
-        dateTrigger.classList.toggle('is-invalid-date', !nativeDateInput.checkValidity());
-        dateTrigger.classList.toggle('is-valid-date', nativeDateInput.checkValidity());
-      } else {
-        dateTrigger.classList.remove('is-invalid-date', 'is-valid-date');
       }
     };
 
     resetDatePickerUI = function () {
-      viewYear = today.getFullYear();
-      viewMonth = today.getMonth();
-      syncDateValidityUI();
+      const curToday = getLocalToday();
+      viewYear = curToday.getFullYear();
+      viewMonth = curToday.getMonth();
+      nativeDateInput.setCustomValidity('');
+      syncDateInputState();
       closeCalendar();
     };
 
     function openCalendar() {
-      if (nativeDateInput.value) {
-        const parts = nativeDateInput.value.split('-').map(Number);
-        if (parts.length === 3) {
-          viewYear = parts[0];
-          viewMonth = parts[1] - 1;
-        }
+      const parsed = parseIsoDate(nativeDateInput.value);
+      const curToday = getLocalToday();
+      if (parsed && parsed >= curToday) {
+        viewYear = parsed.getFullYear();
+        viewMonth = parsed.getMonth();
+      } else {
+        viewYear = curToday.getFullYear();
+        viewMonth = curToday.getMonth();
       }
       renderCalendar();
       calendarPopover.classList.remove('is-hidden');
@@ -192,14 +222,17 @@
 
     function selectDate(iso) {
       nativeDateInput.value = iso;
-      syncDateValidityUI();
+      syncDateInputState();
+      nativeDateInput.dispatchEvent(new Event('change', { bubbles: true }));
       closeCalendar();
     }
 
     function renderCalendar() {
       calendarPopover.innerHTML = '';
+      const curToday = getLocalToday();
+      const curTodayIso = formatIsoDate(curToday);
+      nativeDateInput.setAttribute('min', curTodayIso);
 
-      // Header
       const header = document.createElement('div');
       header.className = 'neo-cal-header';
 
@@ -208,8 +241,7 @@
       prevBtn.className = 'neo-cal-nav';
       prevBtn.setAttribute('aria-label', 'Previous month');
       prevBtn.innerHTML = '<i class="fas fa-chevron-left" aria-hidden="true"></i>';
-      const isAtMinMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
-      prevBtn.disabled = isAtMinMonth;
+      prevBtn.disabled = viewYear === curToday.getFullYear() && viewMonth === curToday.getMonth();
       prevBtn.addEventListener('click', function () {
         if (viewMonth === 0) {
           viewMonth = 11;
@@ -244,7 +276,6 @@
       header.appendChild(nextBtn);
       calendarPopover.appendChild(header);
 
-      // Weekdays
       const weekdaysRow = document.createElement('div');
       weekdaysRow.className = 'neo-cal-weekdays';
       weekdayNames.forEach(function (wd) {
@@ -254,7 +285,6 @@
       });
       calendarPopover.appendChild(weekdaysRow);
 
-      // Days grid (Monday-first)
       const grid = document.createElement('div');
       grid.className = 'neo-cal-grid';
       const firstDay = new Date(viewYear, viewMonth, 1);
@@ -269,18 +299,18 @@
 
       for (let day = 1; day <= daysInMonth; day++) {
         const cellDate = new Date(viewYear, viewMonth, day);
-        const cellIso = toIso(cellDate);
+        const cellIso = formatIsoDate(cellDate);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'neo-cal-day';
         btn.textContent = String(day);
         btn.setAttribute('aria-label', formatDisplayDate(cellIso));
 
-        if (cellDate < today) {
+        if (cellDate < curToday) {
           btn.disabled = true;
           btn.classList.add('is-disabled');
         } else {
-          if (cellIso === todayIso) btn.classList.add('is-today');
+          if (cellIso === curTodayIso) btn.classList.add('is-today');
           if (cellIso === nativeDateInput.value) btn.classList.add('is-selected');
           btn.addEventListener('click', function () {
             selectDate(cellIso);
@@ -290,7 +320,6 @@
       }
       calendarPopover.appendChild(grid);
 
-      // Footer quick actions
       const footer = document.createElement('div');
       footer.className = 'neo-cal-footer';
 
@@ -299,9 +328,10 @@
       todayBtn.className = 'neo-cal-action';
       todayBtn.textContent = 'Today';
       todayBtn.addEventListener('click', function () {
-        viewYear = today.getFullYear();
-        viewMonth = today.getMonth();
-        selectDate(todayIso);
+        const freshToday = getLocalToday();
+        viewYear = freshToday.getFullYear();
+        viewMonth = freshToday.getMonth();
+        selectDate(formatIsoDate(freshToday));
       });
 
       const clearBtn = document.createElement('button');
@@ -310,7 +340,8 @@
       clearBtn.textContent = 'Clear';
       clearBtn.addEventListener('click', function () {
         nativeDateInput.value = '';
-        syncDateValidityUI();
+        syncDateInputState();
+        nativeDateInput.dispatchEvent(new Event('change', { bubbles: true }));
         closeCalendar();
       });
 
@@ -327,7 +358,8 @@
       }
     });
 
-    nativeDateInput.addEventListener('change', syncDateValidityUI);
+    nativeDateInput.addEventListener('input', syncDateInputState);
+    nativeDateInput.addEventListener('change', syncDateInputState);
 
     document.addEventListener('click', function (e) {
       if (!dateWrapper.contains(e.target)) {
@@ -343,28 +375,427 @@
     });
   }
 
-  // 6. Contact Form Validation & Real Email Transmission (EmailJS custom template or FormSubmit)
+  // 6. Custom Neo-Brutalist Interactive Time Picker (Hours & Minutes)
+  const timeWrapper = document.getElementById('neo-timepicker');
+  const nativeTimeInput = document.getElementById('preferredTime');
+  const timeTrigger = document.getElementById('preferredTimeTrigger');
+  const timeDisplay = document.getElementById('preferredTimeDisplay');
+  const timePopover = document.getElementById('neo-time-popover');
+
+  let resetTimePickerUI = function () {};
+  let syncTimeInputState = function () {};
+
+  if (timeWrapper && nativeTimeInput && timeTrigger && timeDisplay && timePopover) {
+    timeWrapper.classList.add('is-enhanced');
+
+    let selectedHour = '09';
+    let selectedMinute = '30';
+
+    const pad2 = function (n) {
+      return String(n).padStart(2, '0');
+    };
+
+    function validateTimeValue() {
+      const val = (nativeTimeInput.value || '').trim();
+      if (!val) {
+        nativeTimeInput.setCustomValidity('');
+        return;
+      }
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(val)) {
+        nativeTimeInput.setCustomValidity('Please select a valid time (HH:MM).');
+      } else {
+        nativeTimeInput.setCustomValidity('');
+      }
+    }
+
+    syncTimeInputState = function () {
+      validateTimeValue();
+      const val = (nativeTimeInput.value || '').trim();
+      if (!val) {
+        timeDisplay.textContent = 'Choose a time...';
+        timeDisplay.classList.add('neo-date-placeholder');
+      } else {
+        timeDisplay.textContent = val;
+        timeDisplay.classList.remove('neo-date-placeholder');
+        const parts = val.split(':');
+        if (parts.length === 2) {
+          selectedHour = parts[0];
+          selectedMinute = parts[1];
+        }
+      }
+    };
+
+    resetTimePickerUI = function () {
+      selectedHour = '09';
+      selectedMinute = '30';
+      nativeTimeInput.setCustomValidity('');
+      syncTimeInputState();
+      closeTimePopover();
+    };
+
+    function applyTimeSelection(hh, mm, shouldClose) {
+      selectedHour = hh;
+      selectedMinute = mm;
+      nativeTimeInput.value = hh + ':' + mm;
+      syncTimeInputState();
+      nativeTimeInput.dispatchEvent(new Event('change', { bubbles: true }));
+      if (shouldClose) {
+        closeTimePopover();
+      } else {
+        renderTimePopover();
+      }
+    }
+
+    function openTimePopover() {
+      if (nativeTimeInput.value && /^([01]\d|2[0-3]):[0-5]\d$/.test(nativeTimeInput.value)) {
+        const parts = nativeTimeInput.value.split(':');
+        selectedHour = parts[0];
+        selectedMinute = parts[1];
+      }
+      renderTimePopover();
+      timePopover.classList.remove('is-hidden');
+      timeTrigger.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeTimePopover() {
+      timePopover.classList.add('is-hidden');
+      timeTrigger.setAttribute('aria-expanded', 'false');
+    }
+
+    function renderTimePopover() {
+      timePopover.innerHTML = '';
+
+      const header = document.createElement('div');
+      header.className = 'neo-time-header';
+      header.innerHTML = '<span>Select Time (24h)</span><span>' + selectedHour + ':' + selectedMinute + '</span>';
+      timePopover.appendChild(header);
+
+      const presets = document.createElement('div');
+      presets.className = 'neo-time-presets';
+      ['09:00', '10:30', '14:00', '16:30'].forEach(function (preset) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'neo-time-chip';
+        chip.textContent = preset;
+        chip.addEventListener('click', function () {
+          const p = preset.split(':');
+          applyTimeSelection(p[0], p[1], true);
+        });
+        presets.appendChild(chip);
+      });
+      timePopover.appendChild(presets);
+
+      const columns = document.createElement('div');
+      columns.className = 'neo-time-columns';
+
+      // Hours Column (00-23)
+      const hourCol = document.createElement('div');
+      const hourLabel = document.createElement('span');
+      hourLabel.className = 'neo-time-col-label';
+      hourLabel.textContent = 'Hours';
+      hourCol.appendChild(hourLabel);
+
+      const hourList = document.createElement('div');
+      hourList.className = 'neo-time-list';
+      for (let h = 0; h < 24; h++) {
+        const hh = pad2(h);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'neo-time-option' + (hh === selectedHour ? ' is-selected' : '');
+        btn.textContent = hh;
+        btn.addEventListener('click', function () {
+          applyTimeSelection(hh, selectedMinute, false);
+        });
+        hourList.appendChild(btn);
+      }
+      hourCol.appendChild(hourList);
+
+      // Minutes Column (00-55 step 5)
+      const minCol = document.createElement('div');
+      const minLabel = document.createElement('span');
+      minLabel.className = 'neo-time-col-label';
+      minLabel.textContent = 'Minutes';
+      minCol.appendChild(minLabel);
+
+      const minList = document.createElement('div');
+      minList.className = 'neo-time-list';
+      for (let m = 0; m < 60; m += 5) {
+        const mm = pad2(m);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'neo-time-option' + (mm === selectedMinute ? ' is-selected' : '');
+        btn.textContent = mm;
+        btn.addEventListener('click', function () {
+          applyTimeSelection(selectedHour, mm, false);
+        });
+        minList.appendChild(btn);
+      }
+      minCol.appendChild(minList);
+
+      columns.appendChild(hourCol);
+      columns.appendChild(minCol);
+      timePopover.appendChild(columns);
+
+      const footer = document.createElement('div');
+      footer.className = 'neo-time-footer';
+
+      const confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      confirmBtn.className = 'neo-cal-action';
+      confirmBtn.textContent = 'Confirm';
+      confirmBtn.addEventListener('click', function () {
+        applyTimeSelection(selectedHour, selectedMinute, true);
+      });
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'neo-cal-action neo-cal-clear';
+      clearBtn.textContent = 'Clear';
+      clearBtn.addEventListener('click', function () {
+        nativeTimeInput.value = '';
+        syncTimeInputState();
+        nativeTimeInput.dispatchEvent(new Event('change', { bubbles: true }));
+        closeTimePopover();
+      });
+
+      footer.appendChild(confirmBtn);
+      footer.appendChild(clearBtn);
+      timePopover.appendChild(footer);
+    }
+
+    timeTrigger.addEventListener('click', function () {
+      if (timePopover.classList.contains('is-hidden')) {
+        openTimePopover();
+      } else {
+        closeTimePopover();
+      }
+    });
+
+    nativeTimeInput.addEventListener('input', syncTimeInputState);
+    nativeTimeInput.addEventListener('change', syncTimeInputState);
+
+    document.addEventListener('click', function (e) {
+      if (!timeWrapper.contains(e.target)) {
+        closeTimePopover();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !timePopover.classList.contains('is-hidden')) {
+        closeTimePopover();
+        timeTrigger.focus();
+      }
+    });
+  }
+
+  // 7. Interactive Real-Time Per-Field Validation & Real Email Transmission
   const contactForm = document.getElementById('contact-form');
   const formFeedback = document.getElementById('form-feedback');
 
   if (contactForm && formFeedback) {
     let isSubmittingReset = false;
+    let formSubmittedOnce = false;
     const submitBtn = contactForm.querySelector('button[type="submit"]');
     const defaultBtnHtml = submitBtn ? submitBtn.innerHTML : '';
 
+    const fieldConfigs = [
+      {
+        id: 'fullName',
+        getMessage: function (el) {
+          const v = el.value.trim();
+          if (!v) return 'Full Name is required.';
+          if (v.length < 2) return 'Please enter at least 2 characters.';
+          if (!el.checkValidity()) return 'Use letters, spaces, apostrophes, or hyphens only.';
+          return '';
+        }
+      },
+      {
+        id: 'email',
+        getMessage: function (el) {
+          const v = el.value.trim();
+          if (!v) return 'Email address is required.';
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || !el.checkValidity()) {
+            return 'Please enter a valid email address (e.g. name@domain.com).';
+          }
+          return '';
+        }
+      },
+      {
+        id: 'phone',
+        getMessage: function (el) {
+          const v = el.value.trim();
+          if (!v) return 'Phone number is required.';
+          if (!el.checkValidity()) return 'Enter 8 to 15 digits (optional + prefix).';
+          return '';
+        }
+      },
+      {
+        id: 'subject',
+        getMessage: function (el) {
+          if (!el.value) return 'Please choose an opportunity type.';
+          return '';
+        }
+      },
+      {
+        id: 'preferredDate',
+        getMessage: function (el) {
+          const v = el.value.trim();
+          if (!v) return 'Please select a preferred date.';
+          const parsed = parseIsoDate(v);
+          if (!parsed) return 'Please enter a valid date.';
+          if (parsed < getLocalToday()) return 'Past dates are not allowed. Choose today or a future date.';
+          return '';
+        }
+      },
+      {
+        id: 'preferredTime',
+        getMessage: function (el) {
+          const v = el.value.trim();
+          if (!v) return 'Please select a preferred time (hours and minutes).';
+          if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) return 'Please choose a valid time (HH:MM).';
+          return '';
+        }
+      },
+      {
+        id: 'organizationUrl',
+        optional: true,
+        getMessage: function (el) {
+          const v = el.value.trim();
+          if (!v) return '';
+          if (!el.checkValidity()) return 'Please enter a valid URL starting with https:// or http://.';
+          return '';
+        }
+      },
+      {
+        id: 'message',
+        getMessage: function (el) {
+          const v = el.value.trim();
+          if (!v) return 'Please write a short message.';
+          if (v.length < 15) return 'Message must be at least 15 characters (' + v.length + '/15).';
+          return '';
+        }
+      },
+      {
+        id: 'consent',
+        getMessage: function (el) {
+          if (!el.checked) return 'Please confirm your consent before sending.';
+          return '';
+        }
+      }
+    ];
+
+    const touchedFields = new Set();
+
+    function validateField(cfg, forceShow, triggerShake) {
+      const el = document.getElementById(cfg.id);
+      if (!el) return true;
+      const group = el.closest('.form-group');
+      const errorEl = document.getElementById(cfg.id + '-error');
+      if (!group) return el.checkValidity();
+
+      if (cfg.id === 'preferredDate') syncDateInputState();
+      if (cfg.id === 'preferredTime') syncTimeInputState();
+
+      const msg = cfg.getMessage(el);
+      const isEmptyOptional = Boolean(cfg.optional && !el.value.trim());
+      const isValid = msg === '' && el.checkValidity();
+      const shouldShowState = forceShow || touchedFields.has(cfg.id) || formSubmittedOnce;
+
+      if (!shouldShowState || (isEmptyOptional && !touchedFields.has(cfg.id))) {
+        group.classList.remove('is-field-invalid', 'is-field-valid', 'is-shake');
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.classList.remove('is-visible');
+        }
+        return isValid;
+      }
+
+      if (isEmptyOptional) {
+        group.classList.remove('is-field-invalid', 'is-field-valid', 'is-shake');
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.classList.remove('is-visible');
+        }
+        return true;
+      }
+
+      if (isValid) {
+        group.classList.remove('is-field-invalid', 'is-shake');
+        group.classList.add('is-field-valid');
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.classList.remove('is-visible');
+        }
+        return true;
+      }
+
+      group.classList.remove('is-field-valid');
+      group.classList.add('is-field-invalid');
+      if (errorEl) {
+        errorEl.textContent = msg || el.validationMessage || 'Invalid value.';
+        errorEl.classList.add('is-visible');
+      }
+      if (triggerShake) {
+        group.classList.remove('is-shake');
+        void group.offsetWidth;
+        group.classList.add('is-shake');
+      }
+      return false;
+    }
+
+    // Attach live typing & blur listeners
+    fieldConfigs.forEach(function (cfg) {
+      const el = document.getElementById(cfg.id);
+      if (!el) return;
+
+      el.addEventListener('input', function () {
+        touchedFields.add(cfg.id);
+        validateField(cfg, true, false);
+      });
+
+      el.addEventListener('change', function () {
+        touchedFields.add(cfg.id);
+        validateField(cfg, true, false);
+      });
+
+      el.addEventListener('blur', function () {
+        if (el.value && el.value.trim() !== '') {
+          touchedFields.add(cfg.id);
+          validateField(cfg, true, false);
+        } else if (touchedFields.has(cfg.id) || formSubmittedOnce) {
+          validateField(cfg, true, false);
+        }
+      });
+    });
+
     contactForm.addEventListener('submit', async function (event) {
       event.preventDefault();
-      contactForm.classList.add('was-validated');
-      syncDateValidityUI();
+      formSubmittedOnce = true;
 
-      if (!contactForm.checkValidity()) {
+      let allValid = true;
+      let firstInvalidId = null;
+
+      fieldConfigs.forEach(function (cfg) {
+        touchedFields.add(cfg.id);
+        const ok = validateField(cfg, true, true);
+        if (!ok) {
+          allValid = false;
+          if (!firstInvalidId) firstInvalidId = cfg.id;
+        }
+      });
+
+      if (!allValid || !contactForm.checkValidity()) {
         formFeedback.classList.remove('is-hidden');
         formFeedback.classList.add('is-error');
-        formFeedback.textContent = 'Please check the highlighted fields before submitting the form.';
-        if (nativeDateInput && !nativeDateInput.checkValidity() && dateTrigger) {
+        formFeedback.textContent = 'Please fix the highlighted fields before sending your inquiry.';
+
+        if (firstInvalidId === 'preferredDate' && dateTrigger) {
           dateTrigger.focus();
-        } else {
-          contactForm.reportValidity();
+        } else if (firstInvalidId === 'preferredTime' && timeTrigger) {
+          timeTrigger.focus();
+        } else if (firstInvalidId) {
+          const badEl = document.getElementById(firstInvalidId);
+          if (badEl) badEl.focus();
         }
         return;
       }
@@ -374,6 +805,7 @@
       const senderEmail = String(rawData.get('email') || '').trim();
       const senderPhone = String(rawData.get('phone') || '').trim();
       const meetingDate = String(rawData.get('preferredDate') || '').trim();
+      const meetingTime = String(rawData.get('preferredTime') || '').trim();
       const subject = String(rawData.get('subject') || '').trim();
       const orgUrl = String(rawData.get('organizationUrl') || '').trim() || 'Not provided';
       const replyChannel = String(rawData.get('replyChannel') || '').trim();
@@ -389,7 +821,6 @@
         const hasEmailJs = Boolean(EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId && EMAILJS_CONFIG.publicKey);
 
         if (hasEmailJs) {
-          // Send via EmailJS using custom Neo-Brutalist HTML template (email/contact-email-template.html)
           const emailJsResp = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -402,6 +833,7 @@
                 email: senderEmail,
                 phone: senderPhone,
                 preferredDate: meetingDate,
+                preferredTime: meetingTime,
                 subject: subject,
                 organizationUrl: orgUrl,
                 replyChannel: replyChannel,
@@ -414,21 +846,21 @@
             throw new Error('EmailJS delivery failed (' + emailJsResp.status + ').');
           }
         } else {
-          // Send via FormSubmit with clean readable labels & box layout
           const payload = new FormData();
           payload.append('_subject', 'Portfolio Inquiry: ' + subject + ' — ' + senderName);
-          payload.append('_template', 'box');
+          payload.append('_template', 'table');
           payload.append('_captcha', 'false');
           payload.append('_replyto', senderEmail);
           payload.append('Full Name', senderName);
           payload.append('Email', senderEmail);
           payload.append('Phone', senderPhone);
           payload.append('Preferred Date', meetingDate);
+          payload.append('Preferred Time', meetingTime);
           payload.append('Opportunity Type', subject);
           payload.append('Organization Website', orgUrl);
           payload.append('Preferred Reply Channel', replyChannel);
           payload.append('Message', message);
-          payload.append('Submitted At', submittedAt);
+          payload.append('Submission Date', submittedAt);
 
           const endpoint = contactForm.getAttribute('action') || '';
           const ajaxEndpoint = endpoint.includes('formsubmit.co/')
@@ -455,15 +887,22 @@
           senderName +
           '! Your inquiry regarding "' +
           subject +
-          '" (preferred date: ' +
+          '" for ' +
           meetingDate +
-          ') has been sent to Nourchene Hamouda.';
+          ' at ' +
+          meetingTime +
+          ' has been sent to Nourchene Hamouda.';
 
         isSubmittingReset = true;
         contactForm.reset();
         isSubmittingReset = false;
-        contactForm.classList.remove('was-validated');
+        formSubmittedOnce = false;
+        touchedFields.clear();
+        fieldConfigs.forEach(function (cfg) {
+          validateField(cfg, false, false);
+        });
         resetDatePickerUI();
+        resetTimePickerUI();
       } catch (err) {
         formFeedback.classList.remove('is-hidden');
         formFeedback.classList.add('is-error');
@@ -479,12 +918,19 @@
     });
 
     contactForm.addEventListener('reset', function () {
-      contactForm.classList.remove('was-validated');
       if (!isSubmittingReset) {
+        formSubmittedOnce = false;
+        touchedFields.clear();
         formFeedback.classList.add('is-hidden');
         formFeedback.classList.remove('is-error');
         formFeedback.textContent = '';
-        setTimeout(resetDatePickerUI, 0);
+        setTimeout(function () {
+          fieldConfigs.forEach(function (cfg) {
+            validateField(cfg, false, false);
+          });
+          resetDatePickerUI();
+          resetTimePickerUI();
+        }, 0);
       }
     });
   }

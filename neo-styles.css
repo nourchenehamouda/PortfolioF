@@ -3898,16 +3898,25 @@ body[data-theme="dark"] .neo-table tbody tr:nth-child(even) {
   color: var(--pink);
 }
 
+.form-control-wrap {
+  position: relative;
+  width: 100%;
+}
+
 .form-control-neo {
   width: 100%;
-  padding: 0.75rem 0.9rem;
+  padding: 0.75rem 2.4rem 0.75rem 0.9rem;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1rem;
   color: var(--text);
   background: var(--bg);
   border: var(--border-width) solid var(--border);
-  border-radius: 6px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  border-radius: 8px;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease, background-color 0.25s ease;
+}
+
+.form-control-wrap-select .form-control-neo {
+  padding-right: 2.8rem;
 }
 
 .form-control-neo:focus {
@@ -3916,12 +3925,87 @@ body[data-theme="dark"] .neo-table tbody tr:nth-child(even) {
   transform: translate(-2px, -2px);
 }
 
-.was-validated .form-control-neo:invalid {
-  border-color: #d90429;
+/* Interactive real-time validation states (red -> green smooth transition) */
+.form-group.is-field-invalid .form-control-neo,
+.form-group.is-field-invalid .neo-date-trigger,
+.form-group.is-field-invalid .neo-time-trigger {
+  border-color: #e63946;
+  box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.2);
 }
 
-.was-validated .form-control-neo:valid {
-  border-color: #2b9348;
+.form-group.is-field-valid .form-control-neo,
+.form-group.is-field-valid .neo-date-trigger,
+.form-group.is-field-valid .neo-time-trigger {
+  border-color: #198754;
+  box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.2);
+}
+
+.field-status-icon {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  color: #198754;
+  font-size: 1.05rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.form-control-wrap-select .field-status-icon {
+  right: 2rem;
+}
+
+.field-status-icon-textarea {
+  top: 1.05rem;
+  transform: scale(0);
+}
+
+.field-status-icon-picker {
+  right: 2.35rem;
+}
+
+.form-group.is-field-valid .field-status-icon {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.form-group.is-field-valid .field-status-icon-textarea {
+  transform: scale(1);
+}
+
+.field-error-msg {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #c1121f;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-4px);
+  transition: max-height 0.28s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+
+body[data-theme="dark"] .field-error-msg {
+  color: #ff8fa3;
+}
+
+.form-group.is-field-invalid .field-error-msg.is-visible {
+  max-height: 3.5rem;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.form-group.is-shake {
+  animation: gentleShake 0.36s ease;
 }
 
 .form-hint {
@@ -4599,5 +4683,176 @@ body[data-theme="dark"].bs-projects-page .card-text {
   .neo-calendar-popover,
   .form-feedback:not(.is-hidden) {
     animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   Custom Neo-Brutalist Interactive Time Picker (pages/contact.html)
+   ========================================================================== */
+.neo-datepicker .neo-date-trigger,
+.neo-timepicker .neo-time-trigger {
+  padding-right: 0.9rem;
+}
+
+.form-group.is-field-valid .neo-datepicker .neo-date-trigger,
+.form-group.is-field-valid .neo-timepicker .neo-time-trigger {
+  padding-right: 0.9rem;
+}
+
+.field-status-icon-picker {
+  right: 2.5rem;
+}
+
+.neo-timepicker {
+  position: relative;
+  width: 100%;
+}
+
+.neo-timepicker.is-enhanced .neo-time-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.neo-time-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.neo-time-trigger .neo-date-placeholder {
+  opacity: 0.65;
+}
+
+.neo-time-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  min-width: 280px;
+  max-width: 340px;
+  background: var(--white);
+  border: var(--border-width) solid var(--border);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--border);
+  padding: 0.9rem;
+  z-index: 1200;
+  animation: calendarPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.neo-time-popover.is-hidden {
+  display: none;
+}
+
+.neo-time-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 2px solid var(--border);
+  font-weight: 700;
+}
+
+.neo-time-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+}
+
+.neo-time-chip {
+  padding: 0.28rem 0.6rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.neo-time-chip:hover {
+  background: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.neo-time-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.neo-time-col-label {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  opacity: 0.8;
+}
+
+.neo-time-list {
+  max-height: 165px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+}
+
+.neo-time-option {
+  padding: 0.35rem 0.25rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.neo-time-option:hover {
+  background: var(--yellow);
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+.neo-time-option.is-selected {
+  background: var(--cyan);
+  border-color: var(--border);
+  box-shadow: 2px 2px 0 var(--border);
+  font-weight: 700;
+}
+
+.neo-time-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .neo-time-popover {
+    min-width: 100%;
+    max-width: 100%;
   }
 }

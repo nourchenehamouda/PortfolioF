@@ -56,105 +56,171 @@
                 <section class="section" id="contact-form-section">
                     <h2 class="section-title">CONTACT FORM</h2>
                     <div class="two-col-layout">
-                        <!-- Complete HTML5 Validated Form (FormSubmit external endpoint) -->
+                        <!-- Complete HTML5 Validated Form -->
                         <article class="contact-form-card">
                             <h3 class="aside-callout-title"><i class="fas fa-envelope" aria-hidden="true"></i> Send an Inquiry</h3>
                             <form id="contact-form" action="https://formsubmit.co/nourchenehamouda@gmail.com" method="POST" novalidate>
                                 <input type="hidden" name="_subject" value="New Portfolio Inquiry — Nourchene Hamouda">
-                                <input type="hidden" name="_template" value="box">
+                                <input type="hidden" name="_template" value="table">
                                 <input type="hidden" name="_captcha" value="false">
                                 <div class="form-grid">
-                                    <div class="form-group">
+                                    <!-- Full Name -->
+                                    <div class="form-group" data-field="fullName">
                                         <label for="fullName" class="form-label">Full Name <span class="required-mark">*</span></label>
-                                        <input
-                                            type="text"
-                                            id="fullName"
-                                            name="fullName"
-                                            class="form-control-neo"
-                                            placeholder="e.g. Amine Ben Salah"
-                                            required
-                                            minlength="2"
-                                            maxlength="60"
-                                            pattern="[A-Za-zÀ-ÿ\s'-]{2,60}"
-                                            autocomplete="name">
+                                        <div class="form-control-wrap">
+                                            <input
+                                                type="text"
+                                                id="fullName"
+                                                name="fullName"
+                                                class="form-control-neo"
+                                                placeholder="e.g. Amine Ben Salah"
+                                                required
+                                                minlength="2"
+                                                maxlength="60"
+                                                pattern="[A-Za-zÀ-ÿ\s'-]{2,60}"
+                                                autocomplete="name"
+                                                aria-describedby="fullName-error">
+                                            <span class="field-status-icon" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                                        </div>
+                                        <span id="fullName-error" class="field-error-msg" aria-live="polite"></span>
                                         <span class="form-hint">Letters, spaces, apostrophes or hyphens (2–60 chars).</span>
                                     </div>
 
-                                    <div class="form-group">
+                                    <!-- Email -->
+                                    <div class="form-group" data-field="email">
                                         <label for="email" class="form-label">Email Address <span class="required-mark">*</span></label>
-                                        <input
-                                            type="email"
-                                            id="email"
-                                            name="email"
-                                            class="form-control-neo"
-                                            placeholder="name@company.com"
-                                            required
-                                            autocomplete="email">
+                                        <div class="form-control-wrap">
+                                            <input
+                                                type="email"
+                                                id="email"
+                                                name="email"
+                                                class="form-control-neo"
+                                                placeholder="name@company.com"
+                                                required
+                                                autocomplete="email"
+                                                aria-describedby="email-error">
+                                            <span class="field-status-icon" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                                        </div>
+                                        <span id="email-error" class="field-error-msg" aria-live="polite"></span>
                                         <span class="form-hint">Valid professional or academic email required.</span>
                                     </div>
 
-                                    <div class="form-group">
+                                    <!-- Phone -->
+                                    <div class="form-group" data-field="phone">
                                         <label for="phone" class="form-label">Phone Number <span class="required-mark">*</span></label>
-                                        <input
-                                            type="tel"
-                                            id="phone"
-                                            name="phone"
-                                            class="form-control-neo"
-                                            placeholder="+216 20 123 456"
-                                            required
-                                            pattern="^\+?[0-9\s\-]{8,15}$"
-                                            autocomplete="tel">
+                                        <div class="form-control-wrap">
+                                            <input
+                                                type="tel"
+                                                id="phone"
+                                                name="phone"
+                                                class="form-control-neo"
+                                                placeholder="+216 20 123 456"
+                                                required
+                                                pattern="^\+?[0-9\s\-]{8,15}$"
+                                                autocomplete="tel"
+                                                aria-describedby="phone-error">
+                                            <span class="field-status-icon" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                                        </div>
+                                        <span id="phone-error" class="field-error-msg" aria-live="polite"></span>
                                         <span class="form-hint">8 to 15 digits (optional + prefix).</span>
                                     </div>
 
-                                    <div class="form-group">
-                                        <label for="preferredDate" class="form-label">Preferred Interview / Start Date <span class="required-mark">*</span></label>
-                                        <div class="neo-datepicker" id="neo-datepicker">
-                                            <input
-                                                type="date"
-                                                id="preferredDate"
-                                                name="preferredDate"
-                                                class="form-control-neo neo-date-native"
-                                                min="2026-01-01"
-                                                required>
-                                            <button
-                                                type="button"
-                                                id="preferredDateTrigger"
-                                                class="form-control-neo neo-date-trigger"
-                                                aria-haspopup="dialog"
-                                                aria-expanded="false"
-                                                aria-controls="neo-calendar-popover">
-                                                <span id="preferredDateDisplay" class="neo-date-placeholder">Choose a date...</span>
-                                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                            </button>
-                                            <div id="neo-calendar-popover" class="neo-calendar-popover is-hidden" role="dialog" aria-label="Interactive date picker"></div>
-                                        </div>
-                                        <span class="form-hint">Pick today or a future date.</span>
-                                    </div>
-
-                                    <div class="form-group">
+                                    <!-- Opportunity Type -->
+                                    <div class="form-group" data-field="subject">
                                         <label for="subject" class="form-label">Opportunity Type <span class="required-mark">*</span></label>
-                                        <select id="subject" name="subject" class="form-control-neo" required>
-                                            <option value="">-- Choose an option --</option>
-                                            <option value="Internship / PFE">Internship / PFE Opportunity</option>
-                                            <option value="Full-Stack Position">Junior Full-Stack Developer Role</option>
-                                            <option value="Web or Mobile Project">Freelance Web / Mobile Collaboration</option>
-                                            <option value="Technical Exchange">Technical Exchange / Networking</option>
-                                        </select>
+                                        <div class="form-control-wrap form-control-wrap-select">
+                                            <select id="subject" name="subject" class="form-control-neo" required aria-describedby="subject-error">
+                                                <option value="">-- Choose an option --</option>
+                                                <option value="Internship / PFE">Internship / PFE Opportunity</option>
+                                                <option value="Full-Stack Position">Junior Full-Stack Developer Role</option>
+                                                <option value="Web or Mobile Project">Freelance Web / Mobile Collaboration</option>
+                                                <option value="Technical Exchange">Technical Exchange / Networking</option>
+                                            </select>
+                                            <span class="field-status-icon" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                                        </div>
+                                        <span id="subject-error" class="field-error-msg" aria-live="polite"></span>
                                     </div>
 
-                                    <div class="form-group">
+                                    <!-- Preferred Date (Strict Local Today/Future Validation + Custom Calendar) -->
+                                    <div class="form-group" data-field="preferredDate">
+                                        <label for="preferredDate" class="form-label">Preferred Date <span class="required-mark">*</span></label>
+                                        <div class="form-control-wrap">
+                                            <div class="neo-datepicker" id="neo-datepicker">
+                                                <input
+                                                    type="date"
+                                                    id="preferredDate"
+                                                    name="preferredDate"
+                                                    class="form-control-neo neo-date-native"
+                                                    min="2026-01-01"
+                                                    required
+                                                    aria-describedby="preferredDate-error">
+                                                <button
+                                                    type="button"
+                                                    id="preferredDateTrigger"
+                                                    class="form-control-neo neo-date-trigger"
+                                                    aria-haspopup="dialog"
+                                                    aria-expanded="false"
+                                                    aria-controls="neo-calendar-popover">
+                                                    <span id="preferredDateDisplay" class="neo-date-placeholder">Choose a date...</span>
+                                                    <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                                </button>
+                                                <div id="neo-calendar-popover" class="neo-calendar-popover is-hidden" role="dialog" aria-label="Interactive date picker"></div>
+                                            </div>
+                                            <span class="field-status-icon field-status-icon-picker" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                                        </div>
+                                        <span id="preferredDate-error" class="field-error-msg" aria-live="polite"></span>
+                                        <span class="form-hint">Past dates are disabled (today or future only).</span>
+                                    </div>
+
+                                    <!-- Preferred Time (Custom Hours & Minutes Picker) -->
+                                    <div class="form-group" data-field="preferredTime">
+                                        <label for="preferredTime" class="form-label">Preferred Time <span class="required-mark">*</span></label>
+                                        <div class="form-control-wrap">
+                                            <div class="neo-timepicker" id="neo-timepicker">
+                                                <input
+                                                    type="time"
+                                                    id="preferredTime"
+                                                    name="preferredTime"
+                                                    class="form-control-neo neo-time-native"
+                                                    required
+                                                    aria-describedby="preferredTime-error">
+                                                <button
+                                                    type="button"
+                                                    id="preferredTimeTrigger"
+                                                    class="form-control-neo neo-time-trigger"
+                                                    aria-haspopup="dialog"
+                                                    aria-expanded="false"
+                                                    aria-controls="neo-time-popover">
+                                                    <span id="preferredTimeDisplay" class="neo-date-placeholder">Choose a time...</span>
+                                                    <i class="fas fa-clock" aria-hidden="true"></i>
+                                                </button>
+                                                <div id="neo-time-popover" class="neo-time-popover is-hidden" role="dialog" aria-label="Interactive time picker"></div>
+                                            </div>
+                                            <span class="field-status-icon field-status-icon-picker" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                                        </div>
+                                        <span id="preferredTime-error" class="field-error-msg" aria-live="polite"></span>
+                                        <span class="form-hint">Select hours and minutes (24h format).</span>
+                                    </div>
+
+                                    <!-- Organization Website (Optional URL) -->
+                                    <div class="form-group form-group-full" data-field="organizationUrl">
                                         <label for="organizationUrl" class="form-label">Company / Organization Website</label>
-                                        <input
-                                            type="url"
-                                            id="organizationUrl"
-                                            name="organizationUrl"
-                                            class="form-control-neo"
-                                            placeholder="https://example.com"
-                                            autocomplete="url">
-                                        <span class="form-hint">Optional valid URL (https://...).</span>
+                                        <div class="form-control-wrap">
+                                            <input
+                                                type="url"
+                                                id="organizationUrl"
+                                                name="organizationUrl"
+                                                class="form-control-neo"
+                                                placeholder="https://example.com"
+                                                autocomplete="url"
+                                                aria-describedby="organizationUrl-error">
+                                            <span class="field-status-icon" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                                        </div>
+                                        <span id="organizationUrl-error" class="field-error-msg" aria-live="polite"></span>
+                                        <span class="form-hint">Optional valid URL starting with https:// or http://.</span>
                                     </div>
 
+                                    <!-- Preferred Reply Channel -->
                                     <div class="form-group form-group-full">
                                         <fieldset class="form-fieldset">
                                             <legend>Preferred Reply Channel <span class="required-mark">*</span></legend>
@@ -175,24 +241,32 @@
                                         </fieldset>
                                     </div>
 
-                                    <div class="form-group form-group-full">
+                                    <!-- Message -->
+                                    <div class="form-group form-group-full" data-field="message">
                                         <label for="message" class="form-label">Project or Opportunity Details <span class="required-mark">*</span></label>
-                                        <textarea
-                                            id="message"
-                                            name="message"
-                                            class="form-control-neo"
-                                            rows="5"
-                                            minlength="15"
-                                            required
-                                            placeholder="Share details about your team, tech stack, timeline, or project goals..."></textarea>
+                                        <div class="form-control-wrap">
+                                            <textarea
+                                                id="message"
+                                                name="message"
+                                                class="form-control-neo"
+                                                rows="5"
+                                                minlength="15"
+                                                required
+                                                placeholder="Share details about your team, tech stack, timeline, or project goals..."
+                                                aria-describedby="message-error"></textarea>
+                                            <span class="field-status-icon field-status-icon-textarea" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                                        </div>
+                                        <span id="message-error" class="field-error-msg" aria-live="polite"></span>
                                         <span class="form-hint">Minimum 15 characters.</span>
                                     </div>
 
-                                    <div class="form-group form-group-full">
+                                    <!-- Consent -->
+                                    <div class="form-group form-group-full" data-field="consent">
                                         <label class="choice-label" for="consent">
-                                            <input type="checkbox" id="consent" name="consent" required>
+                                            <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
                                             I confirm that the information provided is accurate and consent to being contacted regarding this inquiry. <span class="required-mark">*</span>
                                         </label>
+                                        <span id="consent-error" class="field-error-msg" aria-live="polite"></span>
                                     </div>
 
                                     <div class="form-group form-group-full form-actions">
