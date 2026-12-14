@@ -1,31 +1,36 @@
 # Portfolio — Nourchene Hamouda
 
-## Sujet
-Site vitrine / portfolio personnel statique et responsive présentant le profil, le parcours académique et professionnel, les compétences techniques, les projets réalisés et un formulaire de contact complet de **Nourchene Hamouda** (élève ingénieure en génie logiciel — ING-3 à TEK-UP University, diplômée en Développement des Systèmes d'Information à l'ISET Radès).
+## Subject
+Static, responsive personal showcase portfolio presenting the profile, academic and professional journey, technical skills, featured software engineering projects, and complete contact form of **Nourchene Hamouda** (Software Engineering student — ING-3 at TEK-UP University, graduate in Information Systems Development at ISET Radès).
 
-## Membre (Travail individuel)
+## Member (Individual Work)
 - **Nourchene Hamouda**
 
-## Pages réalisées
-Le site comporte **5 pages HTML5** reliées par une navigation commune cohérente :
-1. **`index.html`** *(CSS3 uniquement)* : Page d'accueil néo-brutaliste pastel (Hero, présentation, frise chronologique et carte interactive Leaflet de mes stages en Tunisie, grille de compétences, projets phares, formation, langues et liens de contact).
-2. **`pages/journey.html`** *(CSS3 uniquement)* : Parcours détaillé avec un tableau de données structuré (`caption`, `thead`, `tbody`, `th`), une présentation audio (`<audio controls>`) accompagnée de sa description, et une section méthodologie.
-3. **`pages/projects.html`** *(Seule page utilisant Bootstrap 5)* : Vitrine des projets (**TelcoTrack**, **GESTION DES PROJECTS**, **LUXE WEAR**, **MediBot**) réalisée avec la grille Bootstrap et 4 composants Bootstrap (`Navbar`, `Carousel`, `Cards`, `Modal`) tout en conservant la même identité visuelle.
-4. **`pages/contact.html`** *(CSS3 uniquement)* : Formulaire de contact HTML5 complet avec `<label>` associé à chaque champ, types adaptés (`text`, `email`, `tel`, `date`, `url`, `select`, boutons radio, `textarea`, case à cocher), attributs de validation (`required`, `pattern`, `minlength`, `min`) et retour interactif.
-5. **`terminal.html`** *(CSS3 uniquement — conservé intact)* : CV interactif en ligne de commande avec thèmes, historique, complétion `Tab` et mini-jeux.
+## Pages Implemented
+The website consists of **5 HTML5 pages** connected by a consistent common navigation menu:
+1. **`index.html`** *(Custom CSS3 only)*: Pastel neo-brutalist home page (Hero section, personal introduction, interactive timeline and Leaflet map of internships in Tunisia, skills grid, featured projects, education, spoken languages, and contact links).
+2. **`pages/journey.html`** *(Custom CSS3 only)*: Detailed academic and professional background featuring a structured HTML5 data table (`caption`, `thead`, `tbody`, `th`), an audio welcome introduction (`<audio controls>`) with its description, and an engineering methodology section.
+3. **`pages/projects.html`** *(Only page using Bootstrap 5)*: Project showcase (**TelcoTrack**, **GESTION DES PROJECTS**, **LUXE WEAR**, **MediBot**) built with the Bootstrap grid and 4 Bootstrap components (`Navbar`, `Carousel`, `Cards`, `Modal`) while preserving the exact same visual identity, plus the embedded TelcoTrack demo video (`<video controls>`).
+4. **`pages/contact.html`** *(Custom CSS3 only)*: Complete HTML5 contact form with an associated `<label>` for every field, appropriate input types (`text`, `email`, `tel`, `date`, `time`, `url`, `select`, radio buttons, `textarea`, checkbox), validation attributes (`required`, `pattern`, `minlength`, `min`), custom interactive date/time pickers, and interactive feedback.
+5. **`terminal.html`** *(Custom CSS3 only — kept intact)*: Interactive command-line resume featuring themes, command history, `Tab` autocompletion, and mini-games.
 
-## Arborescence du projet
+## Project Structure
 - `index.html`, `terminal.html`, `README.md`, `favicon.svg`
-- `pages/` : `journey.html`, `projects.html`, `contact.html`
-- `neo-styles.css` & `styles.css` : Feuilles de style CSS3 externes (variables CSS, Flexbox, Grid, media queries, animations/transitions, mode clair/sombre)
-- `js/` : `portfolio.js`, `home.js`, `projects-modal.js` + `script.js` (terminal)
-- `image/` : Images et aperçus SVG des projets avec textes alternatifs (`alt`)
-- `media/` : Fichier audio `portfolio-intro.wav`
+- `pages/`: `journey.html`, `projects.html`, `contact.html`
+- `neo-styles.css` & `styles.css`: External CSS3 stylesheets (CSS variables, Flexbox, Grid, responsive media queries, animations and transitions, light/dark theme)
+- `js/`: `portfolio.js`, `home.js`, `projects-modal.js`, plus `script.js` (terminal)
+- `image/`: Images and SVG project previews with descriptive alternative text (`alt`)
+- `email/contact-email-template.html`: HTML email notification template used in the project to format contact form inquiries
+- `media/`: Audio and video assets (listed below)
 
-## Outils et technologies utilisés
-- **HTML5 sémantique** (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`)
-- **CSS3** (Variables CSS, Flexbox, CSS Grid, Media Queries responsive mobile/tablette/desktop, animations et transitions)
-- **Bootstrap 5.3** (uniquement sur `pages/projects.html`)
-- **JavaScript (ES6)** & **Leaflet.js** (carte interactive)
+## Media
+- `media/portfolio-intro.wav`: Synthesized welcome audio intro embedded on `pages/journey.html`
+- `media/DEMO (1) (1).mp4`: Demonstration video presenting the **TelcoTrack** project, embedded on `pages/projects.html`
+
+## Tools & Technologies Used
+- **Semantic HTML5** (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`)
+- **CSS3** (CSS Variables, Flexbox, CSS Grid, mobile/tablet/desktop responsive Media Queries, transitions and animations)
+- **Bootstrap 5.3** (used exclusively on `pages/projects.html`)
+- **JavaScript (ES6)** & **Leaflet.js** (interactive map)
 - **Font Awesome** & **Google Fonts** (`Space Grotesk`, `Space Mono`, `Caveat`)
-- **Tests et validation** : Google Chrome, Microsoft Edge, vérification W3C HTML5/CSS3
+- **Testing & Validation**: Google Chrome, Microsoft Edge, W3C HTML5/CSS3 validation
