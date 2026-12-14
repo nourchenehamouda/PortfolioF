@@ -75,7 +75,7 @@
 
   // 4. Reveal Sections & Previously Static Cards on Load / Scroll
   const revealTargets = document.querySelectorAll('.section, .timeline-item, .skill-box');
-  const extraTargets = document.querySelectorAll('.aside-callout, .media-card, .contact-form-card, .table-responsive-neo, .education-card');
+  const extraTargets = document.querySelectorAll('.aside-callout, .contact-form-card, .table-responsive-neo, .education-card');
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(

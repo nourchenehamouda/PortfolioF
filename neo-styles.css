@@ -3843,33 +3843,6 @@ body[data-theme="dark"] .neo-table tbody tr:nth-child(even) {
 }
 
 /* ==========================================================================
-   Multimedia Audio Section
-   ========================================================================== */
-.media-card {
-  background: var(--white);
-  border: var(--border-width) solid var(--border);
-  box-shadow: 8px 8px 0 var(--border);
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.audio-player-neo {
-  width: 100%;
-  border: 2px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg);
-}
-
-.transcript-box {
-  background: var(--bg);
-  border: 2px dashed var(--border);
-  padding: 1rem;
-  font-size: 0.95rem;
-}
-
-/* ==========================================================================
    Complete HTML5 Contact Form (CSS3 Only - No Bootstrap)
    ========================================================================== */
 .contact-form-card {
@@ -4690,24 +4663,21 @@ body[data-theme="dark"].bs-projects-page .card-text {
   animation: heroSlideUp 0.5s ease-out 0.16s both;
 }
 
-/* Hover lift & reveal for previously static Education, Aside, Media, Form & Table cards */
+/* Hover lift & reveal for previously static Education, Aside, Form & Table cards */
 .education-card,
 .aside-callout,
-.media-card,
 .contact-form-card {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .education-card:hover,
-.aside-callout:hover,
-.media-card:hover {
+.aside-callout:hover {
   transform: translate(3px, 3px);
   box-shadow: 4px 4px 0 var(--border);
 }
 
 .education-card.fade-in,
 .aside-callout.fade-in,
-.media-card.fade-in,
 .contact-form-card.fade-in,
 .table-responsive-neo.fade-in {
   animation: heroSlideUp 0.55s ease-out forwards;
@@ -4763,7 +4733,6 @@ body[data-theme="dark"].bs-projects-page .card-text {
   .subpage-lead,
   .education-card.fade-in,
   .aside-callout.fade-in,
-  .media-card.fade-in,
   .contact-form-card.fade-in,
   .table-responsive-neo.fade-in,
   .neo-calendar-popover,
