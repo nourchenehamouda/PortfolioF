@@ -7,12 +7,12 @@ Static, responsive personal showcase portfolio presenting the profile, academic 
 - **Nourchene Hamouda**
 
 ## Pages Implemented
-The website consists of **5 HTML5 pages** connected by a consistent common navigation menu:
+The website consists of **5 HTML5 pages** (4 main pages connected by a consistent common navigation menu, plus `terminal.html` reached from the footer):
 1. **`index.html`** *(Custom CSS3 only)*: Pastel neo-brutalist home page (Hero section, personal introduction, interactive timeline and Leaflet map of internships in Tunisia, skills grid, featured projects, education, spoken languages, and contact links).
 2. **`pages/journey.html`** *(Custom CSS3 only)*: Detailed academic and professional background featuring structured HTML5 data tables (`caption`, `thead`, `tbody`, `th`) for **Education** and **Internships**.
 3. **`pages/projects.html`** *(Only page using Bootstrap 5)*: Project showcase (**TelcoTrack**, **GESTION DES PROJECTS**, **LUXE WEAR**, **MediBot**) built with the Bootstrap grid and 4 Bootstrap components (`Navbar`, `Carousel`, `Cards`, `Modal`) while preserving the exact same visual identity, plus the embedded TelcoTrack demo video (`<video controls>`).
 4. **`pages/contact.html`** *(Custom CSS3 only)*: Complete HTML5 contact form with an associated `<label>` for every field, appropriate input types (`text`, `email`, `tel`, `date`, `time`, `url`, `select`, radio buttons, `textarea`, checkbox), validation attributes (`required`, `pattern`, `minlength`, `min`), custom interactive date/time pickers, and interactive feedback.
-5. **`terminal.html`** *(Custom CSS3 only — kept intact)*: Interactive command-line resume featuring themes, command history, `Tab` autocompletion, and mini-games.
+5. **`terminal.html`** *(Custom CSS3 only — reached from the footer)*: Interactive command-line resume featuring themes, command history, `Tab` autocompletion, and mini-games.
 
 ## Project Structure
 - `index.html`, `terminal.html`, `README.md`, `favicon.svg`
@@ -24,7 +24,7 @@ The website consists of **5 HTML5 pages** connected by a consistent common navig
 - `media/`: Video assets (listed below)
 
 ## Media
-- `media/DEMO (1) (1).mp4`: Demonstration video presenting the **TelcoTrack** project, embedded on `pages/projects.html`
+- `media/demo-telcotrack.mp4`: Demonstration video presenting the **TelcoTrack** project, embedded on `pages/projects.html`
 
 ## Tools & Technologies Used
 - **Semantic HTML5** (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`)
