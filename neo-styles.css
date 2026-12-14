@@ -4856,3 +4856,35 @@ body[data-theme="dark"].bs-projects-page .card-text {
     max-width: 100%;
   }
 }
+
+
+/* ==========================================================================
+   TelcoTrack Embedded Demo Video Player (pages/projects.html)
+   ========================================================================== */
+.telcotrack-video-box {
+  background: var(--bg);
+  border: 3px solid var(--border);
+  box-shadow: 4px 4px 0 var(--border);
+  padding: 0.75rem;
+}
+
+.telcotrack-video-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text);
+}
+
+.telcotrack-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  border: 2px solid var(--border);
+  background: #141414;
+}
