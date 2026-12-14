@@ -3763,6 +3763,12 @@ body[data-theme="dark"] .aside-callout {
 /* ==========================================================================
    Structured HTML5 Data Table (caption, thead, tbody, th, td)
    ========================================================================== */
+.journey-tables-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
 .table-responsive-neo {
   width: 100%;
   overflow-x: auto;
@@ -4326,7 +4332,87 @@ body[data-theme="dark"].bs-projects-page .card-text {
   }
 
   .table-responsive-neo {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    overflow-x: visible;
+  }
+
+  .neo-table,
+  .neo-table tbody,
+  .neo-table tr,
+  .neo-table tbody th,
+  .neo-table tbody td {
+    display: block;
+    width: 100%;
+  }
+
+  .neo-table caption {
+    display: block;
+    border: var(--border-width) solid var(--border);
     box-shadow: 4px 4px 0 var(--border);
+    margin-bottom: 1rem;
+  }
+
+  .neo-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .neo-table tbody tr {
+    background: var(--white);
+    border: var(--border-width) solid var(--border);
+    box-shadow: 4px 4px 0 var(--border);
+    margin-bottom: 1rem;
+  }
+
+  .neo-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .neo-table tbody tr:nth-child(even) {
+    background: var(--white);
+  }
+
+  body[data-theme="dark"] .neo-table tbody tr:nth-child(even) {
+    background: var(--white);
+  }
+
+  .neo-table tbody th,
+  .neo-table tbody td {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+    border-right: none;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .neo-table tbody th[scope="row"] {
+    background: var(--yellow);
+  }
+
+  body[data-theme="dark"] .neo-table tbody th[scope="row"] {
+    background: #47223e;
+  }
+
+  .neo-table tbody th::before,
+  .neo-table tbody td::before {
+    content: attr(data-label);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.8;
+  }
+
+  .neo-table tbody tr td:last-child {
+    border-bottom: none;
   }
 
   .bs-projects-page .container {
