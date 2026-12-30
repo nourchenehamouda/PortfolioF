@@ -4,15 +4,18 @@
     <meta charset="UTF-8">
     <meta name="theme-color" content="#ffc9dd">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Mark JS availability early so content stays visible if JS is disabled -->
+    <script>document.documentElement.classList.add('js');</script>
     <meta name="referrer" content="no-referrer-when-downgrade">
     <title>Contact &amp; Opportunities | Nourchene Hamouda</title>
     <meta name="description" content="Contact Nourchene Hamouda for software engineering internships, PFE collaboration, or full-stack development opportunities.">
     <meta name="author" content="Nourchene Hamouda">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="preconnect" href="https://formsubmit.co">
 
     <!-- Custom CSS3 Only (No Bootstrap on this page) -->
-    <link rel="stylesheet" href="../neo-styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/neo-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Caveat:wght@400;700&amp;display=swap" rel="stylesheet">
 </head>
 <body>
@@ -25,14 +28,18 @@
                     <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
                 <div class="nav-right" id="nav-menu">
-                    <a href="../index.html" class="nav-link">Home</a>
-                    <a href="journey.html" class="nav-link">Journey</a>
-                    <a href="projects.html" class="nav-link">Projects</a>
-                    <a href="contact.html" class="nav-link active" aria-current="page">Contact</a>
-                    <a href="contact.html" class="nav-cta">Get in Touch!</a>
-                    <button type="button" id="theme-toggle" class="theme-toggle-nav" aria-label="Toggle theme">
-                        <i class="fas fa-moon" aria-hidden="true"></i>
-                    </button>
+                    <ul class="nav-list">
+                        <li class="nav-link-item"><a href="../index.html" class="nav-link">Home</a></li>
+                        <li class="nav-link-item"><a href="journey.html" class="nav-link">Journey</a></li>
+                        <li class="nav-link-item"><a href="projects.html" class="nav-link">Projects</a></li>
+                        <li class="nav-link-item"><a href="contact.html" class="nav-link active" aria-current="page">Contact</a></li>
+                        <li><a href="contact.html" class="nav-cta">Get in Touch!</a></li>
+                        <li>
+                            <button type="button" id="theme-toggle" class="theme-toggle-nav" aria-label="Toggle theme">
+                                <i class="fas fa-moon" aria-hidden="true"></i>
+                            </button>
+                        </li>
+                    </ul>
                 </div>
             </nav>
         </header>
@@ -63,7 +70,6 @@
                                 <input type="hidden" name="_subject" value="New Portfolio Inquiry — Nourchene Hamouda">
                                 <input type="hidden" name="_template" value="table">
                                 <input type="hidden" name="_captcha" value="false">
-                                <input type="hidden" name="_next" id="form-next-url" value="https://nourchenehamouda.github.io/PortfolioF/pages/contact.html?sent=1">
                                 <div class="form-grid">
                                     <!-- Full Name -->
                                     <div class="form-group" data-field="fullName">
@@ -78,7 +84,7 @@
                                                 required
                                                 minlength="2"
                                                 maxlength="60"
-                                                pattern="[A-Za-zÀ-ÿ\s'-]{2,60}"
+                                                pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ\s'’\-]{1,59}"
                                                 autocomplete="name"
                                                 aria-describedby="fullName-error">
                                             <span class="field-status-icon" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
@@ -117,13 +123,13 @@
                                                 class="form-control-neo"
                                                 placeholder="+216 20 123 456"
                                                 required
-                                                pattern="^\+?[0-9\s\-]{8,15}$"
+                                                pattern="\+?[0-9](\s?[0-9]){7,14}"
                                                 autocomplete="tel"
                                                 aria-describedby="phone-error">
                                             <span class="field-status-icon" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
                                         </div>
                                         <span id="phone-error" class="field-error-msg" aria-live="polite"></span>
-                                        <span class="form-hint">8 to 15 digits (optional + prefix).</span>
+                                        <span class="form-hint">8 to 15 digits, spaces allowed, optional + prefix. No hyphens.</span>
                                     </div>
 
                                     <!-- Opportunity Type -->
@@ -291,7 +297,6 @@
                                 <li><strong>Languages:</strong> Arabic (Native), French (Fluent), English (Professional)</li>
                                 <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/nourchene-hamouda-33b89842a/" target="_blank" rel="noopener noreferrer">nourchene-hamouda</a></li>
                                 <li><strong>GitHub:</strong> <a href="https://github.com/nourchenehamouda" target="_blank" rel="noopener noreferrer">github.com/nourchenehamouda</a></li>
-                                <li><strong>Interactive CV:</strong> <a href="../terminal.html">Open Terminal Resume</a></li>
                             </ul>
                         </aside>
                     </div>
@@ -324,14 +329,12 @@
                 </div>
                 <div class="footer-bottom-compact">
                     <span>© 2026 Nourchene Hamouda</span>
-                    <a href="../terminal.html" class="footer-terminal-link-compact">
-                        <i class="fas fa-terminal" aria-hidden="true"></i> Terminal
-                    </a>
                 </div>
             </div>
         </footer>
     </div>
 
     <script src="../js/portfolio.js"></script>
+    <script src="../js/contact.js"></script>
 </body>
 </html>

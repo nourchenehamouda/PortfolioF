@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="theme-color" content="#ffc9dd">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Mark JS availability early so content stays visible if JS is disabled -->
+    <script>document.documentElement.classList.add('js');</script>
 
     <!-- Primary Meta Tags -->
     <title>Nourchene Hamouda | Full-Stack Developer | Web, Mobile &amp; AI</title>
@@ -25,7 +27,7 @@
     <meta property="og:site_name" content="Nourchene Hamouda">
     <meta property="og:title" content="Nourchene Hamouda | Full-Stack Developer">
     <meta property="og:description" content="Full-Stack Developer and engineering student at TEK-UP University with experience in Spring Boot, React, Next.js, Flutter and AI-integrated enterprise systems. Creator of TelcoTrack. Based in Tunisia.">
-    <meta property="og:image" content="https://nourchenehamouda.me/image/avatar-gpt.png">
+    <meta property="og:image" content="https://nourchenehamouda.me/images/avatar.jpg">
     <meta property="og:image:alt" content="Nourchene Hamouda - Full-Stack Developer">
     <meta property="og:locale" content="en_US">
 
@@ -34,7 +36,7 @@
     <meta name="twitter:url" content="https://nourchenehamouda.me">
     <meta name="twitter:title" content="Nourchene Hamouda | Full-Stack Developer">
     <meta name="twitter:description" content="Full-Stack Developer and engineering student at TEK-UP University with experience in Spring Boot, React, Next.js, Flutter and AI-integrated enterprise systems. Creator of TelcoTrack. Based in Tunisia.">
-    <meta name="twitter:image" content="https://nourchenehamouda.me/image/avatar-gpt.png">
+    <meta name="twitter:image" content="https://nourchenehamouda.me/images/avatar.jpg">
     <meta name="twitter:image:alt" content="Nourchene Hamouda - Full-Stack Developer">
 
     <!-- Canonical URL & Favicon -->
@@ -47,10 +49,10 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
     <!-- Stylesheets (Custom CSS3 only - no Bootstrap on this page) -->
-    <link rel="stylesheet" href="neo-styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/neo-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Caveat:wght@400;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 
     <!-- Structured Data / JSON-LD -->
     <script type="application/ld+json">
@@ -160,14 +162,18 @@
                     <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
                 <div class="nav-right" id="nav-menu">
-                    <a href="index.html" class="nav-link active" aria-current="page">Home</a>
-                    <a href="pages/journey.html" class="nav-link">Journey</a>
-                    <a href="pages/projects.html" class="nav-link">Projects</a>
-                    <a href="pages/contact.html" class="nav-link">Contact</a>
-                    <a href="pages/contact.html" class="nav-cta">Get in Touch!</a>
-                    <button type="button" id="theme-toggle" class="theme-toggle-nav" aria-label="Toggle theme">
-                        <i class="fas fa-moon" aria-hidden="true"></i>
-                    </button>
+                    <ul class="nav-list">
+                        <li class="nav-link-item"><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+                        <li class="nav-link-item"><a href="pages/journey.html" class="nav-link">Journey</a></li>
+                        <li class="nav-link-item"><a href="pages/projects.html" class="nav-link">Projects</a></li>
+                        <li class="nav-link-item"><a href="pages/contact.html" class="nav-link">Contact</a></li>
+                        <li><a href="pages/contact.html" class="nav-cta">Get in Touch!</a></li>
+                        <li>
+                            <button type="button" id="theme-toggle" class="theme-toggle-nav" aria-label="Toggle theme">
+                                <i class="fas fa-moon" aria-hidden="true"></i>
+                            </button>
+                        </li>
+                    </ul>
                 </div>
             </nav>
         </header>
@@ -194,10 +200,10 @@
                             <div class="coffee-cta-wrapper">
                                 <div class="coffee-arrow">
                                     <span class="coffee-arrow-text">Buy me a coffee</span>
-                                    <img src="image/arrow.png" alt="Curved arrow pointing toward the coffee button" class="coffee-arrow-img" width="140" height="140">
+                                    <img src="images/arrow.png" alt="" class="coffee-arrow-img" width="140" height="140">
                                 </div>
                                 <button type="button" class="btn-coffee" id="coffee-btn" aria-label="Buy me a coffee">
-                                    <img src="image/caffe-icon.gif" alt="Animated steaming coffee cup icon" class="coffee-icon-img" width="52" height="52">
+                                    <img src="images/coffee-icon.gif" alt="Animated steaming coffee cup icon" class="coffee-icon-img" width="52" height="52">
                                 </button>
                             </div>
                             <a href="pages/contact.html" class="btn-cta">Get in Touch!</a>
@@ -206,7 +212,7 @@
                     <div class="hero-right">
                         <div class="hero-image-wrapper">
                             <div class="tape-sticker" aria-hidden="true"></div>
-                            <img src="image/avatar-gpt.png" alt="Portrait of Nourchene Hamouda, Full-Stack Developer" class="hero-photo" id="hero-photo" width="400" height="400">
+                            <img src="images/avatar.jpg" alt="Portrait of Nourchene Hamouda, Full-Stack Developer" class="hero-photo" id="hero-photo" width="400" height="400">
                             <div class="deco-code" aria-hidden="true">
                                 <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <rect x="6" y="6" width="88" height="88" rx="8" fill="#d8b9ff" stroke="#3b1d33" stroke-width="4"/>
@@ -243,7 +249,7 @@
                     <span class="tech-badge"><i class="fab fa-react" aria-hidden="true"></i> React</span>
                     <span class="tech-badge"><i class="fab fa-python" aria-hidden="true"></i> Python</span>
                     <span class="tech-badge"><i class="fab fa-js" aria-hidden="true"></i> TypeScript</span>
-                    <span class="tech-badge"><i class="fab fa-html5" aria-hidden="true"></i> Spring Boot</span>
+                    <span class="tech-badge"><i class="fas fa-leaf" aria-hidden="true"></i> Spring Boot</span>
                     <span class="tech-badge"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Flutter</span>
                     <span class="tech-badge"><i class="fas fa-database" aria-hidden="true"></i> MongoDB</span>
                     <span class="tech-badge"><i class="fab fa-docker" aria-hidden="true"></i> Docker</span>
@@ -306,7 +312,6 @@
                                 <li>Multi-platform focus: Web, Mobile &amp; AI systems</li>
                                 <li>Explore the <a href="pages/journey.html">full timeline</a></li>
                                 <li>Browse all <a href="pages/projects.html">projects (Bootstrap showcase)</a></li>
-                                <li>Launch the <a href="terminal.html">interactive Terminal Resume</a></li>
                             </ul>
                         </aside>
                     </div>
@@ -333,7 +338,7 @@
                                 <article class="timeline-item-flat" id="exp-1" data-location="cni">
                                     <div class="timeline-dot"></div>
                                     <div class="timeline-content-flat">
-                                        <h4 class="timeline-title">Stage de perfectionnement — GESTION DES PROJECTS @ CNI</h4>
+                                        <h4 class="timeline-title">Stage de perfectionnement — Gestion des Projets @ CNI</h4>
                                         <p class="timeline-date">Web Development Internship</p>
                                         <p class="timeline-description">
                                             Developed a full-stack project management application as part of my professional internship at Centre National de l'Informatique (CNI). Features include Kanban boards, role-based access control, JWT-secured API, PDF export, and statistics dashboard. Deployed on Vercel.
@@ -587,7 +592,7 @@
                             </article>
                             <article class="creator-item">
                                 <a href="pages/projects.html" class="creator-project">
-                                    <h3 class="creator-name creator-name-compact">📋 GESTION DES PROJECTS</h3>
+                                    <h3 class="creator-name creator-name-compact">📋 Gestion des Projets</h3>
                                 </a>
                                 <p class="creator-tagline">Full-stack project management app — Next.js · Spring Boot · MongoDB · JWT. Deployed on Vercel. Internship @ CNI.</p>
                                 <a href="https://github.com/nourchenehamouda" target="_blank" rel="noopener noreferrer" class="creator-github"><i class="fab fa-github" aria-hidden="true"></i> Check it out</a>
@@ -703,16 +708,13 @@
                 </div>
                 <div class="footer-bottom-compact">
                     <span>© 2026 Nourchene Hamouda</span>
-                    <a href="terminal.html" class="footer-terminal-link-compact">
-                        <i class="fas fa-terminal" aria-hidden="true"></i> Terminal
-                    </a>
                 </div>
             </div>
         </footer>
     </div>
 
     <!-- External & Portfolio Scripts -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
     <script src="js/portfolio.js"></script>
     <script src="js/home.js"></script>
 </body>
