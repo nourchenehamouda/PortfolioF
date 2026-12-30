@@ -1588,6 +1588,14 @@ body[data-theme="dark"] .coffee-arrow-img {
   padding: 2rem 3rem;
 }
 
+/* Mobile: smaller padding. Must stay AFTER the base .container rule to win. */
+@media (max-width: 768px) {
+  .container {
+    margin-left: 0;
+    padding: 1rem;
+  }
+}
+
 .header {
   display: flex;
   justify-content: space-between;

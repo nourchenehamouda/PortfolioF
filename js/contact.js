@@ -727,9 +727,10 @@
       }
 
       const controller = new AbortController();
+      // FormSubmit can be slow: wait up to 45 seconds before giving up.
       const timeoutId = setTimeout(function () {
         controller.abort();
-      }, 15000);
+      }, 45000);
 
       try {
         if (window.location.protocol === 'file:') {
@@ -808,7 +809,7 @@
 
         if (err && err.name === 'AbortError') {
           formFeedback.textContent =
-            'No confirmation was received. Your message may not have been sent. Please try again or email me directly.';
+            'No confirmation was received. Your message may still have been sent. Please wait a few minutes before trying again, or email me directly.';
         } else if (err && err.message === 'ACTIVATION_REQUIRED') {
           formFeedback.textContent =
             'The contact form is not activated yet. Please email me directly.';
